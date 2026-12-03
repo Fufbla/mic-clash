@@ -262,3 +262,6 @@ Host room identity and selected fighter are saved for two hours and restored wit
 Boat joins the 39-fighter roster with skipping movement, head-shaking punches, and Boat Run Over: he boards a small speedboat, charges across the arena and launches the opponent. The latest online room recovery changes are preserved.
 
 Yung Snow joins the 40-fighter roster with snow fists, rolling low snowball kicks and four attacking snowmen during a full-screen blizzard.
+
+## Victory celebrations — December 2026
+All 49 fighters now celebrate after a win and animate on the results screen. 43 completed custom sheets reference fighters' specials and personalities. Beyoncé, Young Jeezy, Dame Dash, Diddy, Gucci Mane and Wiz Khalifa reuse existing drawn special poses. Recovery generated no new artwork. Draws have no winner celebration. The results layout supports portrait and landscape.

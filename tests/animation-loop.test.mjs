@@ -14,7 +14,7 @@ for(const guest of [false,true])test(`Animation continues after a draw exception
  controllers:{consume:()=>({moveX:0}),clearSpecial(){}},localInput:x=>x,onlineGuest:()=>guest,
  room:{tick(){},send:()=>true},net:{lastInput:0,lastHeld:'',lastHud:0,match:1,remote:{consume:()=>({}),clearSpecial(){}},smooth:{positions:fs=>fs.map(f=>({x:f.x+10,y:f.y+5}))}},
  sound:{tick(){}},draw(){if(draws++===0)throw new Error('simulated canvas error');}};
- for(const name of ['pollControllers','processEvents','updateHUD','onlineSnapshot','showResults'])sandbox[name]=()=>{};
+ for(const name of ['pollControllers','processEvents','updateHUD','onlineSnapshot','showResults','drawResultVictory'])sandbox[name]=()=>{};
  vm.createContext(sandbox);vm.runInContext(loopSource,sandbox);
  assert.throws(()=>sandbox.loop(1017),/simulated canvas error/);
  assert.equal(queue.length,1,'a failed draw must still leave the next frame scheduled');

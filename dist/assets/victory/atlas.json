@@ -1,0 +1,3999 @@
+{
+  "owlVictory": {
+    "src": "assets/victory/owl.webp",
+    "sourceFighter": "owl",
+    "referenceHeight": 294.74,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 180,
+        "anchorY": 307,
+        "bounds": {
+          "x": 77,
+          "y": 17,
+          "w": 165,
+          "h": 291
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 155,
+        "anchorY": 307,
+        "bounds": {
+          "x": 51,
+          "y": 12,
+          "w": 218,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 174,
+        "anchorY": 307,
+        "bounds": {
+          "x": 70,
+          "y": 16,
+          "w": 180,
+          "h": 292
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 179,
+        "anchorY": 307,
+        "bounds": {
+          "x": 36,
+          "y": 17,
+          "w": 247,
+          "h": 291
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 172,
+        "anchorY": 307,
+        "bounds": {
+          "x": 18,
+          "y": 17,
+          "w": 284,
+          "h": 291
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 169,
+        "anchorY": 307,
+        "bounds": {
+          "x": 13,
+          "y": 17,
+          "w": 294,
+          "h": 291
+        }
+      }
+    ]
+  },
+  "coupeVictory": {
+    "src": "assets/victory/coupe.webp",
+    "sourceFighter": "coupe",
+    "referenceHeight": 297.66,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 191,
+        "anchorY": 307,
+        "bounds": {
+          "x": 70,
+          "y": 13,
+          "w": 180,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 174,
+        "anchorY": 306,
+        "bounds": {
+          "x": 52,
+          "y": 13,
+          "w": 215,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 179,
+        "anchorY": 307,
+        "bounds": {
+          "x": 51,
+          "y": 15,
+          "w": 217,
+          "h": 293
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 179,
+        "anchorY": 307,
+        "bounds": {
+          "x": 52,
+          "y": 12,
+          "w": 215,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 185,
+        "anchorY": 307,
+        "bounds": {
+          "x": 57,
+          "y": 12,
+          "w": 205,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 192,
+        "anchorY": 307,
+        "bounds": {
+          "x": 59,
+          "y": 12,
+          "w": 201,
+          "h": 296
+        }
+      }
+    ]
+  },
+  "karateVictory": {
+    "src": "assets/victory/karate.webp",
+    "sourceFighter": "karate",
+    "referenceHeight": 301.01,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 183,
+        "anchorY": 307,
+        "bounds": {
+          "x": 75,
+          "y": 12,
+          "w": 169,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 183,
+        "anchorY": 307,
+        "bounds": {
+          "x": 76,
+          "y": 13,
+          "w": 167,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 183,
+        "anchorY": 307,
+        "bounds": {
+          "x": 76,
+          "y": 12,
+          "w": 167,
+          "h": 296
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 158,
+        "anchorY": 306,
+        "bounds": {
+          "x": 90,
+          "y": 16,
+          "w": 140,
+          "h": 292
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 176,
+        "anchorY": 307,
+        "bounds": {
+          "x": 84,
+          "y": 12,
+          "w": 152,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 182,
+        "anchorY": 307,
+        "bounds": {
+          "x": 76,
+          "y": 12,
+          "w": 168,
+          "h": 296
+        }
+      }
+    ]
+  },
+  "snitchyVictory": {
+    "src": "assets/victory/snitchy.webp",
+    "sourceFighter": "snitchy",
+    "referenceHeight": 303.65,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 178,
+        "anchorY": 307,
+        "bounds": {
+          "x": 70,
+          "y": 12,
+          "w": 179,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 178,
+        "anchorY": 307,
+        "bounds": {
+          "x": 70,
+          "y": 13,
+          "w": 180,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 164,
+        "anchorY": 306,
+        "bounds": {
+          "x": 57,
+          "y": 13,
+          "w": 206,
+          "h": 295
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 169,
+        "anchorY": 307,
+        "bounds": {
+          "x": 52,
+          "y": 13,
+          "w": 216,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 174,
+        "anchorY": 307,
+        "bounds": {
+          "x": 60,
+          "y": 13,
+          "w": 199,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 158,
+        "anchorY": 307,
+        "bounds": {
+          "x": 39,
+          "y": 12,
+          "w": 241,
+          "h": 296
+        }
+      }
+    ]
+  },
+  "getitVictory": {
+    "src": "assets/victory/getit.webp",
+    "sourceFighter": "getit",
+    "referenceHeight": 295.87,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 149,
+        "anchorY": 307,
+        "bounds": {
+          "x": 71,
+          "y": 12,
+          "w": 177,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 146,
+        "anchorY": 307,
+        "bounds": {
+          "x": 70,
+          "y": 12,
+          "w": 180,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 144,
+        "anchorY": 307,
+        "bounds": {
+          "x": 70,
+          "y": 12,
+          "w": 180,
+          "h": 296
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 146,
+        "anchorY": 307,
+        "bounds": {
+          "x": 62,
+          "y": 13,
+          "w": 196,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 147,
+        "anchorY": 307,
+        "bounds": {
+          "x": 64,
+          "y": 13,
+          "w": 191,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 150,
+        "anchorY": 307,
+        "bounds": {
+          "x": 66,
+          "y": 15,
+          "w": 188,
+          "h": 293
+        }
+      }
+    ]
+  },
+  "loudbullVictory": {
+    "src": "assets/victory/loudbull.webp",
+    "sourceFighter": "loudbull",
+    "referenceHeight": 297.15,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 174,
+        "anchorY": 307,
+        "bounds": {
+          "x": 70,
+          "y": 12,
+          "w": 180,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 172,
+        "anchorY": 307,
+        "bounds": {
+          "x": 66,
+          "y": 13,
+          "w": 188,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 168,
+        "anchorY": 307,
+        "bounds": {
+          "x": 63,
+          "y": 12,
+          "w": 194,
+          "h": 296
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 166,
+        "anchorY": 307,
+        "bounds": {
+          "x": 60,
+          "y": 12,
+          "w": 200,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 166,
+        "anchorY": 307,
+        "bounds": {
+          "x": 54,
+          "y": 13,
+          "w": 211,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 172,
+        "anchorY": 306,
+        "bounds": {
+          "x": 66,
+          "y": 14,
+          "w": 188,
+          "h": 294
+        }
+      }
+    ]
+  },
+  "fatboiVictory": {
+    "src": "assets/victory/fatboi.webp",
+    "sourceFighter": "fatboi",
+    "referenceHeight": 294.58,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 118,
+        "anchorY": 307,
+        "bounds": {
+          "x": 55,
+          "y": 12,
+          "w": 210,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 115,
+        "anchorY": 307,
+        "bounds": {
+          "x": 50,
+          "y": 12,
+          "w": 219,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 122,
+        "anchorY": 307,
+        "bounds": {
+          "x": 50,
+          "y": 12,
+          "w": 219,
+          "h": 296
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 119,
+        "anchorY": 306,
+        "bounds": {
+          "x": 49,
+          "y": 13,
+          "w": 221,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 116,
+        "anchorY": 306,
+        "bounds": {
+          "x": 50,
+          "y": 13,
+          "w": 219,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 175,
+        "anchorY": 306,
+        "bounds": {
+          "x": 31,
+          "y": 13,
+          "w": 257,
+          "h": 295
+        }
+      }
+    ]
+  },
+  "icespiceVictory": {
+    "src": "assets/victory/icespice.webp",
+    "sourceFighter": "icespice",
+    "referenceHeight": 294.71,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 186,
+        "anchorY": 307,
+        "bounds": {
+          "x": 74,
+          "y": 12,
+          "w": 172,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 186,
+        "anchorY": 307,
+        "bounds": {
+          "x": 74,
+          "y": 12,
+          "w": 172,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 186,
+        "anchorY": 307,
+        "bounds": {
+          "x": 74,
+          "y": 12,
+          "w": 171,
+          "h": 296
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 186,
+        "anchorY": 307,
+        "bounds": {
+          "x": 74,
+          "y": 13,
+          "w": 172,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 185,
+        "anchorY": 307,
+        "bounds": {
+          "x": 74,
+          "y": 12,
+          "w": 172,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 186,
+        "anchorY": 307,
+        "bounds": {
+          "x": 74,
+          "y": 13,
+          "w": 172,
+          "h": 295
+        }
+      }
+    ]
+  },
+  "hehawVictory": {
+    "src": "assets/victory/hehaw.webp",
+    "sourceFighter": "hehaw",
+    "referenceHeight": 269.13,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 131,
+        "anchorY": 307,
+        "bounds": {
+          "x": 87,
+          "y": 39,
+          "w": 145,
+          "h": 269
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 134,
+        "anchorY": 307,
+        "bounds": {
+          "x": 83,
+          "y": 41,
+          "w": 153,
+          "h": 267
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 128,
+        "anchorY": 307,
+        "bounds": {
+          "x": 88,
+          "y": 41,
+          "w": 144,
+          "h": 267
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 139,
+        "anchorY": 307,
+        "bounds": {
+          "x": 69,
+          "y": 12,
+          "w": 182,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 157,
+        "anchorY": 307,
+        "bounds": {
+          "x": 76,
+          "y": 28,
+          "w": 168,
+          "h": 280
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 184,
+        "anchorY": 307,
+        "bounds": {
+          "x": 84,
+          "y": 27,
+          "w": 151,
+          "h": 281
+        }
+      }
+    ]
+  },
+  "dr-no-bunniesVictory": {
+    "src": "assets/victory/dr-no-bunnies.webp",
+    "sourceFighter": "dr-no-bunnies",
+    "referenceHeight": 284.72,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 176,
+        "anchorY": 307,
+        "bounds": {
+          "x": 49,
+          "y": 20,
+          "w": 222,
+          "h": 288
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 155,
+        "anchorY": 307,
+        "bounds": {
+          "x": 49,
+          "y": 20,
+          "w": 222,
+          "h": 288
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 175,
+        "anchorY": 307,
+        "bounds": {
+          "x": 55,
+          "y": 20,
+          "w": 209,
+          "h": 288
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 170,
+        "anchorY": 307,
+        "bounds": {
+          "x": 67,
+          "y": 14,
+          "w": 185,
+          "h": 294
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 180,
+        "anchorY": 307,
+        "bounds": {
+          "x": 58,
+          "y": 14,
+          "w": 204,
+          "h": 294
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 134,
+        "anchorY": 307,
+        "bounds": {
+          "x": 70,
+          "y": 12,
+          "w": 180,
+          "h": 296
+        }
+      }
+    ]
+  },
+  "cantrapVictory": {
+    "src": "assets/victory/cantrap.webp",
+    "sourceFighter": "cantrap",
+    "referenceHeight": 292.16,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 185,
+        "anchorY": 306,
+        "bounds": {
+          "x": 71,
+          "y": 13,
+          "w": 178,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 177,
+        "anchorY": 307,
+        "bounds": {
+          "x": 61,
+          "y": 13,
+          "w": 197,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 167,
+        "anchorY": 306,
+        "bounds": {
+          "x": 51,
+          "y": 13,
+          "w": 217,
+          "h": 295
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 184,
+        "anchorY": 307,
+        "bounds": {
+          "x": 69,
+          "y": 12,
+          "w": 182,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 188,
+        "anchorY": 307,
+        "bounds": {
+          "x": 60,
+          "y": 12,
+          "w": 199,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 191,
+        "anchorY": 307,
+        "bounds": {
+          "x": 31,
+          "y": 12,
+          "w": 258,
+          "h": 296
+        }
+      }
+    ]
+  },
+  "smackprinceVictory": {
+    "src": "assets/victory/smackprince.webp",
+    "sourceFighter": "smackprince",
+    "referenceHeight": 293.44,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 181,
+        "anchorY": 307,
+        "bounds": {
+          "x": 68,
+          "y": 12,
+          "w": 183,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 177,
+        "anchorY": 306,
+        "bounds": {
+          "x": 63,
+          "y": 13,
+          "w": 194,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 182,
+        "anchorY": 307,
+        "bounds": {
+          "x": 67,
+          "y": 15,
+          "w": 185,
+          "h": 293
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 172,
+        "anchorY": 306,
+        "bounds": {
+          "x": 59,
+          "y": 13,
+          "w": 202,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 177,
+        "anchorY": 307,
+        "bounds": {
+          "x": 54,
+          "y": 15,
+          "w": 212,
+          "h": 293
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 135,
+        "anchorY": 307,
+        "bounds": {
+          "x": 63,
+          "y": 24,
+          "w": 194,
+          "h": 284
+        }
+      }
+    ]
+  },
+  "babybigfistsVictory": {
+    "src": "assets/victory/babybigfists.webp",
+    "sourceFighter": "babybigfists",
+    "referenceHeight": 293.37,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 168,
+        "anchorY": 307,
+        "bounds": {
+          "x": 82,
+          "y": 12,
+          "w": 156,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 168,
+        "anchorY": 307,
+        "bounds": {
+          "x": 82,
+          "y": 12,
+          "w": 156,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 168,
+        "anchorY": 307,
+        "bounds": {
+          "x": 82,
+          "y": 12,
+          "w": 156,
+          "h": 296
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 168,
+        "anchorY": 306,
+        "bounds": {
+          "x": 66,
+          "y": 13,
+          "w": 188,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 174,
+        "anchorY": 307,
+        "bounds": {
+          "x": 59,
+          "y": 12,
+          "w": 202,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 175,
+        "anchorY": 307,
+        "bounds": {
+          "x": 57,
+          "y": 14,
+          "w": 206,
+          "h": 294
+        }
+      }
+    ]
+  },
+  "moojaVictory": {
+    "src": "assets/victory/mooja.webp",
+    "sourceFighter": "mooja",
+    "referenceHeight": 292.71,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 182,
+        "anchorY": 307,
+        "bounds": {
+          "x": 77,
+          "y": 13,
+          "w": 165,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 181,
+        "anchorY": 307,
+        "bounds": {
+          "x": 77,
+          "y": 13,
+          "w": 165,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 174,
+        "anchorY": 307,
+        "bounds": {
+          "x": 71,
+          "y": 14,
+          "w": 177,
+          "h": 294
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 182,
+        "anchorY": 307,
+        "bounds": {
+          "x": 73,
+          "y": 12,
+          "w": 174,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 180,
+        "anchorY": 307,
+        "bounds": {
+          "x": 70,
+          "y": 13,
+          "w": 180,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 169,
+        "anchorY": 307,
+        "bounds": {
+          "x": 50,
+          "y": 12,
+          "w": 219,
+          "h": 296
+        }
+      }
+    ]
+  },
+  "cranesVictory": {
+    "src": "assets/victory/cranes.webp",
+    "sourceFighter": "cranes",
+    "referenceHeight": 293.36,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 146,
+        "anchorY": 307,
+        "bounds": {
+          "x": 67,
+          "y": 12,
+          "w": 185,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 133,
+        "anchorY": 307,
+        "bounds": {
+          "x": 53,
+          "y": 15,
+          "w": 214,
+          "h": 293
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 127,
+        "anchorY": 307,
+        "bounds": {
+          "x": 46,
+          "y": 14,
+          "w": 227,
+          "h": 294
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 141,
+        "anchorY": 307,
+        "bounds": {
+          "x": 59,
+          "y": 12,
+          "w": 201,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 165,
+        "anchorY": 307,
+        "bounds": {
+          "x": 42,
+          "y": 12,
+          "w": 235,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 148,
+        "anchorY": 307,
+        "bounds": {
+          "x": 66,
+          "y": 18,
+          "w": 188,
+          "h": 290
+        }
+      }
+    ]
+  },
+  "demonVictory": {
+    "src": "assets/victory/demon.webp",
+    "sourceFighter": "demon",
+    "referenceHeight": 292.73,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 168,
+        "anchorY": 307,
+        "bounds": {
+          "x": 78,
+          "y": 13,
+          "w": 163,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 162,
+        "anchorY": 307,
+        "bounds": {
+          "x": 70,
+          "y": 12,
+          "w": 179,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 163,
+        "anchorY": 307,
+        "bounds": {
+          "x": 66,
+          "y": 12,
+          "w": 188,
+          "h": 296
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 170,
+        "anchorY": 307,
+        "bounds": {
+          "x": 65,
+          "y": 13,
+          "w": 189,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 171,
+        "anchorY": 306,
+        "bounds": {
+          "x": 77,
+          "y": 13,
+          "w": 166,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 175,
+        "anchorY": 306,
+        "bounds": {
+          "x": 74,
+          "y": 15,
+          "w": 172,
+          "h": 293
+        }
+      }
+    ]
+  },
+  "ocrrrrrVictory": {
+    "src": "assets/victory/ocrrrrr.webp",
+    "sourceFighter": "ocrrrrr",
+    "referenceHeight": 292.75,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 203,
+        "anchorY": 307,
+        "bounds": {
+          "x": 67,
+          "y": 13,
+          "w": 185,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 201,
+        "anchorY": 307,
+        "bounds": {
+          "x": 64,
+          "y": 12,
+          "w": 191,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 205,
+        "anchorY": 307,
+        "bounds": {
+          "x": 62,
+          "y": 12,
+          "w": 196,
+          "h": 296
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 206,
+        "anchorY": 306,
+        "bounds": {
+          "x": 63,
+          "y": 13,
+          "w": 193,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 209,
+        "anchorY": 306,
+        "bounds": {
+          "x": 62,
+          "y": 13,
+          "w": 195,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 207,
+        "anchorY": 306,
+        "bounds": {
+          "x": 62,
+          "y": 13,
+          "w": 196,
+          "h": 295
+        }
+      }
+    ]
+  },
+  "presidentVictory": {
+    "src": "assets/victory/president.webp",
+    "sourceFighter": "president",
+    "referenceHeight": 290.8,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 170,
+        "anchorY": 307,
+        "bounds": {
+          "x": 93,
+          "y": 15,
+          "w": 133,
+          "h": 293
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 180,
+        "anchorY": 307,
+        "bounds": {
+          "x": 84,
+          "y": 15,
+          "w": 152,
+          "h": 293
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 148,
+        "anchorY": 307,
+        "bounds": {
+          "x": 63,
+          "y": 15,
+          "w": 194,
+          "h": 293
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 167,
+        "anchorY": 307,
+        "bounds": {
+          "x": 47,
+          "y": 12,
+          "w": 226,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 172,
+        "anchorY": 307,
+        "bounds": {
+          "x": 81,
+          "y": 13,
+          "w": 158,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 183,
+        "anchorY": 307,
+        "bounds": {
+          "x": 78,
+          "y": 13,
+          "w": 163,
+          "h": 295
+        }
+      }
+    ]
+  },
+  "owhinnyVictory": {
+    "src": "assets/victory/owhinny.webp",
+    "sourceFighter": "owhinny",
+    "referenceHeight": 293.43,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 185,
+        "anchorY": 307,
+        "bounds": {
+          "x": 79,
+          "y": 12,
+          "w": 162,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 187,
+        "anchorY": 307,
+        "bounds": {
+          "x": 78,
+          "y": 13,
+          "w": 164,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 185,
+        "anchorY": 307,
+        "bounds": {
+          "x": 78,
+          "y": 12,
+          "w": 164,
+          "h": 296
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 183,
+        "anchorY": 306,
+        "bounds": {
+          "x": 49,
+          "y": 13,
+          "w": 221,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 185,
+        "anchorY": 306,
+        "bounds": {
+          "x": 37,
+          "y": 13,
+          "w": 246,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 188,
+        "anchorY": 306,
+        "bounds": {
+          "x": 36,
+          "y": 13,
+          "w": 248,
+          "h": 295
+        }
+      }
+    ]
+  },
+  "robokingVictory": {
+    "src": "assets/victory/roboking.webp",
+    "sourceFighter": "roboking",
+    "referenceHeight": 292.16,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 172,
+        "anchorY": 306,
+        "bounds": {
+          "x": 92,
+          "y": 13,
+          "w": 136,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 172,
+        "anchorY": 307,
+        "bounds": {
+          "x": 98,
+          "y": 14,
+          "w": 123,
+          "h": 294
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 178,
+        "anchorY": 307,
+        "bounds": {
+          "x": 85,
+          "y": 12,
+          "w": 149,
+          "h": 296
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 172,
+        "anchorY": 307,
+        "bounds": {
+          "x": 67,
+          "y": 12,
+          "w": 186,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 185,
+        "anchorY": 307,
+        "bounds": {
+          "x": 70,
+          "y": 12,
+          "w": 180,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 166,
+        "anchorY": 307,
+        "bounds": {
+          "x": 75,
+          "y": 14,
+          "w": 169,
+          "h": 294
+        }
+      }
+    ]
+  },
+  "quickfastVictory": {
+    "src": "assets/victory/quickfast.webp",
+    "sourceFighter": "quickfast",
+    "referenceHeight": 267.81,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 149,
+        "anchorY": 307,
+        "bounds": {
+          "x": 67,
+          "y": 38,
+          "w": 185,
+          "h": 270
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 167,
+        "anchorY": 307,
+        "bounds": {
+          "x": 72,
+          "y": 29,
+          "w": 176,
+          "h": 279
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 102,
+        "anchorY": 306,
+        "bounds": {
+          "x": 65,
+          "y": 18,
+          "w": 190,
+          "h": 290
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 125,
+        "anchorY": 307,
+        "bounds": {
+          "x": 47,
+          "y": 12,
+          "w": 225,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 185,
+        "anchorY": 307,
+        "bounds": {
+          "x": 48,
+          "y": 14,
+          "w": 223,
+          "h": 294
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 182,
+        "anchorY": 307,
+        "bounds": {
+          "x": 58,
+          "y": 15,
+          "w": 203,
+          "h": 293
+        }
+      }
+    ]
+  },
+  "sassytVictory": {
+    "src": "assets/victory/sassyt.webp",
+    "sourceFighter": "sassyt",
+    "referenceHeight": 292.89,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 188,
+        "anchorY": 307,
+        "bounds": {
+          "x": 77,
+          "y": 13,
+          "w": 166,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 181,
+        "anchorY": 307,
+        "bounds": {
+          "x": 70,
+          "y": 12,
+          "w": 180,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 169,
+        "anchorY": 307,
+        "bounds": {
+          "x": 58,
+          "y": 13,
+          "w": 203,
+          "h": 295
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 170,
+        "anchorY": 307,
+        "bounds": {
+          "x": 57,
+          "y": 13,
+          "w": 205,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 179,
+        "anchorY": 307,
+        "bounds": {
+          "x": 52,
+          "y": 13,
+          "w": 216,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 182,
+        "anchorY": 307,
+        "bounds": {
+          "x": 77,
+          "y": 16,
+          "w": 166,
+          "h": 292
+        }
+      }
+    ]
+  },
+  "jminorsVictory": {
+    "src": "assets/victory/jminors.webp",
+    "sourceFighter": "jminors",
+    "referenceHeight": 293.48,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 172,
+        "anchorY": 307,
+        "bounds": {
+          "x": 85,
+          "y": 12,
+          "w": 149,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 177,
+        "anchorY": 307,
+        "bounds": {
+          "x": 84,
+          "y": 14,
+          "w": 152,
+          "h": 294
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 184,
+        "anchorY": 307,
+        "bounds": {
+          "x": 77,
+          "y": 15,
+          "w": 166,
+          "h": 293
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 140,
+        "anchorY": 307,
+        "bounds": {
+          "x": 81,
+          "y": 14,
+          "w": 157,
+          "h": 294
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 171,
+        "anchorY": 306,
+        "bounds": {
+          "x": 73,
+          "y": 13,
+          "w": 174,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 182,
+        "anchorY": 306,
+        "bounds": {
+          "x": 63,
+          "y": 13,
+          "w": 193,
+          "h": 295
+        }
+      }
+    ]
+  },
+  "bigmumbleVictory": {
+    "src": "assets/victory/bigmumble.webp",
+    "sourceFighter": "bigmumble",
+    "referenceHeight": 267.81,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 129,
+        "anchorY": 307,
+        "bounds": {
+          "x": 79,
+          "y": 38,
+          "w": 162,
+          "h": 270
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 126,
+        "anchorY": 307,
+        "bounds": {
+          "x": 62,
+          "y": 39,
+          "w": 195,
+          "h": 269
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 164,
+        "anchorY": 307,
+        "bounds": {
+          "x": 63,
+          "y": 34,
+          "w": 194,
+          "h": 274
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 126,
+        "anchorY": 307,
+        "bounds": {
+          "x": 75,
+          "y": 31,
+          "w": 170,
+          "h": 277
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 128,
+        "anchorY": 307,
+        "bounds": {
+          "x": 53,
+          "y": 33,
+          "w": 213,
+          "h": 275
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 139,
+        "anchorY": 307,
+        "bounds": {
+          "x": 59,
+          "y": 12,
+          "w": 202,
+          "h": 296
+        }
+      }
+    ]
+  },
+  "djbeigeyVictory": {
+    "src": "assets/victory/djbeigey.webp",
+    "sourceFighter": "djbeigey",
+    "referenceHeight": 292.78,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 167,
+        "anchorY": 307,
+        "bounds": {
+          "x": 78,
+          "y": 13,
+          "w": 163,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 159,
+        "anchorY": 307,
+        "bounds": {
+          "x": 67,
+          "y": 13,
+          "w": 186,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 155,
+        "anchorY": 307,
+        "bounds": {
+          "x": 62,
+          "y": 12,
+          "w": 195,
+          "h": 296
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 165,
+        "anchorY": 307,
+        "bounds": {
+          "x": 83,
+          "y": 12,
+          "w": 154,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 166,
+        "anchorY": 307,
+        "bounds": {
+          "x": 70,
+          "y": 12,
+          "w": 180,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 164,
+        "anchorY": 307,
+        "bounds": {
+          "x": 65,
+          "y": 12,
+          "w": 189,
+          "h": 296
+        }
+      }
+    ]
+  },
+  "nobuttonsVictory": {
+    "src": "assets/victory/nobuttons.webp",
+    "sourceFighter": "nobuttons",
+    "referenceHeight": 287.98,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 140,
+        "anchorY": 307,
+        "bounds": {
+          "x": 82,
+          "y": 18,
+          "w": 155,
+          "h": 290
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 132,
+        "anchorY": 307,
+        "bounds": {
+          "x": 71,
+          "y": 18,
+          "w": 177,
+          "h": 290
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 135,
+        "anchorY": 307,
+        "bounds": {
+          "x": 72,
+          "y": 18,
+          "w": 175,
+          "h": 290
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 141,
+        "anchorY": 307,
+        "bounds": {
+          "x": 58,
+          "y": 12,
+          "w": 204,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 140,
+        "anchorY": 306,
+        "bounds": {
+          "x": 70,
+          "y": 19,
+          "w": 179,
+          "h": 289
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 136,
+        "anchorY": 306,
+        "bounds": {
+          "x": 68,
+          "y": 16,
+          "w": 183,
+          "h": 292
+        }
+      }
+    ]
+  },
+  "eynakeastVictory": {
+    "src": "assets/victory/eynakeast.webp",
+    "sourceFighter": "eynakeast",
+    "referenceHeight": 288.84,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 171,
+        "anchorY": 307,
+        "bounds": {
+          "x": 81,
+          "y": 17,
+          "w": 157,
+          "h": 291
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 172,
+        "anchorY": 306,
+        "bounds": {
+          "x": 55,
+          "y": 15,
+          "w": 209,
+          "h": 293
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 171,
+        "anchorY": 307,
+        "bounds": {
+          "x": 51,
+          "y": 14,
+          "w": 217,
+          "h": 294
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 176,
+        "anchorY": 307,
+        "bounds": {
+          "x": 25,
+          "y": 12,
+          "w": 270,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 174,
+        "anchorY": 307,
+        "bounds": {
+          "x": 56,
+          "y": 12,
+          "w": 208,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 167,
+        "anchorY": 306,
+        "bounds": {
+          "x": 76,
+          "y": 13,
+          "w": 168,
+          "h": 295
+        }
+      }
+    ]
+  },
+  "goatVictory": {
+    "src": "assets/victory/goat.webp",
+    "sourceFighter": "goat",
+    "referenceHeight": 291.09,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 174,
+        "anchorY": 306,
+        "bounds": {
+          "x": 72,
+          "y": 13,
+          "w": 176,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 175,
+        "anchorY": 307,
+        "bounds": {
+          "x": 72,
+          "y": 13,
+          "w": 176,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 176,
+        "anchorY": 307,
+        "bounds": {
+          "x": 71,
+          "y": 12,
+          "w": 178,
+          "h": 296
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 175,
+        "anchorY": 307,
+        "bounds": {
+          "x": 71,
+          "y": 12,
+          "w": 177,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 174,
+        "anchorY": 307,
+        "bounds": {
+          "x": 71,
+          "y": 12,
+          "w": 178,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 173,
+        "anchorY": 307,
+        "bounds": {
+          "x": 69,
+          "y": 15,
+          "w": 181,
+          "h": 293
+        }
+      }
+    ]
+  },
+  "taytayVictory": {
+    "src": "assets/victory/taytay.webp",
+    "sourceFighter": "taytay",
+    "referenceHeight": 293.44,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 154,
+        "anchorY": 307,
+        "bounds": {
+          "x": 69,
+          "y": 12,
+          "w": 182,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 155,
+        "anchorY": 306,
+        "bounds": {
+          "x": 68,
+          "y": 13,
+          "w": 183,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 142,
+        "anchorY": 306,
+        "bounds": {
+          "x": 56,
+          "y": 13,
+          "w": 207,
+          "h": 295
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 154,
+        "anchorY": 307,
+        "bounds": {
+          "x": 68,
+          "y": 13,
+          "w": 183,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 154,
+        "anchorY": 307,
+        "bounds": {
+          "x": 67,
+          "y": 15,
+          "w": 185,
+          "h": 293
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 144,
+        "anchorY": 307,
+        "bounds": {
+          "x": 66,
+          "y": 17,
+          "w": 187,
+          "h": 291
+        }
+      }
+    ]
+  },
+  "czrVictory": {
+    "src": "assets/victory/czr.webp",
+    "sourceFighter": "czr",
+    "referenceHeight": 293.41,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 194,
+        "anchorY": 307,
+        "bounds": {
+          "x": 65,
+          "y": 12,
+          "w": 190,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 194,
+        "anchorY": 307,
+        "bounds": {
+          "x": 66,
+          "y": 13,
+          "w": 188,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 188,
+        "anchorY": 307,
+        "bounds": {
+          "x": 59,
+          "y": 13,
+          "w": 202,
+          "h": 295
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 188,
+        "anchorY": 307,
+        "bounds": {
+          "x": 59,
+          "y": 15,
+          "w": 201,
+          "h": 293
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 190,
+        "anchorY": 307,
+        "bounds": {
+          "x": 60,
+          "y": 14,
+          "w": 199,
+          "h": 294
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 191,
+        "anchorY": 307,
+        "bounds": {
+          "x": 63,
+          "y": 14,
+          "w": 193,
+          "h": 294
+        }
+      }
+    ]
+  },
+  "shannondullVictory": {
+    "src": "assets/victory/shannondull.webp",
+    "sourceFighter": "shannondull",
+    "referenceHeight": 293.54,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 173,
+        "anchorY": 307,
+        "bounds": {
+          "x": 79,
+          "y": 12,
+          "w": 161,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 166,
+        "anchorY": 307,
+        "bounds": {
+          "x": 66,
+          "y": 13,
+          "w": 188,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 169,
+        "anchorY": 307,
+        "bounds": {
+          "x": 62,
+          "y": 12,
+          "w": 195,
+          "h": 296
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 173,
+        "anchorY": 307,
+        "bounds": {
+          "x": 55,
+          "y": 13,
+          "w": 210,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 153,
+        "anchorY": 307,
+        "bounds": {
+          "x": 74,
+          "y": 13,
+          "w": 172,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 167,
+        "anchorY": 307,
+        "bounds": {
+          "x": 60,
+          "y": 15,
+          "w": 199,
+          "h": 293
+        }
+      }
+    ]
+  },
+  "smokelordVictory": {
+    "sourceFighter": "smokelord",
+    "reuse": {
+      "key": "smokelordActions",
+      "indices": [
+        8,
+        9,
+        10,
+        13,
+        14,
+        15
+      ]
+    }
+  },
+  "redrollsVictory": {
+    "src": "assets/victory/redrolls.webp",
+    "sourceFighter": "redrolls",
+    "referenceHeight": 292.76,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 166,
+        "anchorY": 307,
+        "bounds": {
+          "x": 72,
+          "y": 13,
+          "w": 175,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 164,
+        "anchorY": 307,
+        "bounds": {
+          "x": 66,
+          "y": 15,
+          "w": 188,
+          "h": 293
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 167,
+        "anchorY": 307,
+        "bounds": {
+          "x": 59,
+          "y": 17,
+          "w": 202,
+          "h": 291
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 171,
+        "anchorY": 306,
+        "bounds": {
+          "x": 56,
+          "y": 15,
+          "w": 208,
+          "h": 293
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 159,
+        "anchorY": 307,
+        "bounds": {
+          "x": 43,
+          "y": 17,
+          "w": 234,
+          "h": 291
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 175,
+        "anchorY": 307,
+        "bounds": {
+          "x": 66,
+          "y": 12,
+          "w": 188,
+          "h": 296
+        }
+      }
+    ]
+  },
+  "charlesVictory": {
+    "src": "assets/victory/charles.webp",
+    "sourceFighter": "charles",
+    "referenceHeight": 295.41,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 139,
+        "anchorY": 307,
+        "bounds": {
+          "x": 84,
+          "y": 12,
+          "w": 152,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 138,
+        "anchorY": 307,
+        "bounds": {
+          "x": 83,
+          "y": 12,
+          "w": 153,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 141,
+        "anchorY": 307,
+        "bounds": {
+          "x": 86,
+          "y": 12,
+          "w": 147,
+          "h": 296
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 140,
+        "anchorY": 307,
+        "bounds": {
+          "x": 83,
+          "y": 12,
+          "w": 153,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 153,
+        "anchorY": 307,
+        "bounds": {
+          "x": 91,
+          "y": 12,
+          "w": 138,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 136,
+        "anchorY": 307,
+        "bounds": {
+          "x": 64,
+          "y": 12,
+          "w": 191,
+          "h": 296
+        }
+      }
+    ]
+  },
+  "fuedfamVictory": {
+    "src": "assets/victory/fuedfam.webp",
+    "sourceFighter": "fuedfam",
+    "referenceHeight": 293.22,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 169,
+        "anchorY": 306,
+        "bounds": {
+          "x": 72,
+          "y": 13,
+          "w": 176,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 168,
+        "anchorY": 306,
+        "bounds": {
+          "x": 68,
+          "y": 13,
+          "w": 184,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 164,
+        "anchorY": 307,
+        "bounds": {
+          "x": 66,
+          "y": 13,
+          "w": 187,
+          "h": 295
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 156,
+        "anchorY": 306,
+        "bounds": {
+          "x": 29,
+          "y": 13,
+          "w": 261,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 162,
+        "anchorY": 307,
+        "bounds": {
+          "x": 31,
+          "y": 13,
+          "w": 258,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 161,
+        "anchorY": 307,
+        "bounds": {
+          "x": 28,
+          "y": 12,
+          "w": 264,
+          "h": 296
+        }
+      }
+    ]
+  },
+  "ooousaberVictory": {
+    "src": "assets/victory/ooousaber.webp",
+    "sourceFighter": "ooousaber",
+    "referenceHeight": 292.27,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 147,
+        "anchorY": 307,
+        "bounds": {
+          "x": 70,
+          "y": 14,
+          "w": 179,
+          "h": 294
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 151,
+        "anchorY": 307,
+        "bounds": {
+          "x": 67,
+          "y": 15,
+          "w": 185,
+          "h": 293
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 150,
+        "anchorY": 307,
+        "bounds": {
+          "x": 66,
+          "y": 14,
+          "w": 187,
+          "h": 294
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 164,
+        "anchorY": 307,
+        "bounds": {
+          "x": 51,
+          "y": 12,
+          "w": 217,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 163,
+        "anchorY": 306,
+        "bounds": {
+          "x": 52,
+          "y": 15,
+          "w": 215,
+          "h": 293
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 163,
+        "anchorY": 306,
+        "bounds": {
+          "x": 54,
+          "y": 15,
+          "w": 212,
+          "h": 293
+        }
+      }
+    ]
+  },
+  "treeyawlVictory": {
+    "src": "assets/victory/treeyawl.webp",
+    "sourceFighter": "treeyawl",
+    "referenceHeight": 291.93,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 136,
+        "anchorY": 307,
+        "bounds": {
+          "x": 80,
+          "y": 15,
+          "w": 160,
+          "h": 293
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 138,
+        "anchorY": 307,
+        "bounds": {
+          "x": 81,
+          "y": 15,
+          "w": 157,
+          "h": 293
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 138,
+        "anchorY": 307,
+        "bounds": {
+          "x": 81,
+          "y": 17,
+          "w": 157,
+          "h": 291
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 138,
+        "anchorY": 307,
+        "bounds": {
+          "x": 80,
+          "y": 16,
+          "w": 159,
+          "h": 292
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 134,
+        "anchorY": 307,
+        "bounds": {
+          "x": 61,
+          "y": 17,
+          "w": 197,
+          "h": 291
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 134,
+        "anchorY": 307,
+        "bounds": {
+          "x": 60,
+          "y": 12,
+          "w": 199,
+          "h": 296
+        }
+      }
+    ]
+  },
+  "trinigoldVictory": {
+    "src": "assets/victory/trinigold.webp",
+    "sourceFighter": "trinigold",
+    "referenceHeight": 288.07,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 164,
+        "anchorY": 307,
+        "bounds": {
+          "x": 70,
+          "y": 20,
+          "w": 179,
+          "h": 288
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 181,
+        "anchorY": 306,
+        "bounds": {
+          "x": 76,
+          "y": 23,
+          "w": 168,
+          "h": 285
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 177,
+        "anchorY": 306,
+        "bounds": {
+          "x": 68,
+          "y": 18,
+          "w": 183,
+          "h": 290
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 180,
+        "anchorY": 307,
+        "bounds": {
+          "x": 58,
+          "y": 12,
+          "w": 203,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 179,
+        "anchorY": 307,
+        "bounds": {
+          "x": 60,
+          "y": 12,
+          "w": 200,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 174,
+        "anchorY": 307,
+        "bounds": {
+          "x": 54,
+          "y": 12,
+          "w": 212,
+          "h": 296
+        }
+      }
+    ]
+  },
+  "boatVictory": {
+    "src": "assets/victory/boat.webp",
+    "sourceFighter": "boat",
+    "referenceHeight": 295.88,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 158,
+        "anchorY": 307,
+        "bounds": {
+          "x": 70,
+          "y": 12,
+          "w": 179,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 130,
+        "anchorY": 307,
+        "bounds": {
+          "x": 66,
+          "y": 12,
+          "w": 187,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 134,
+        "anchorY": 307,
+        "bounds": {
+          "x": 70,
+          "y": 12,
+          "w": 179,
+          "h": 296
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 136,
+        "anchorY": 307,
+        "bounds": {
+          "x": 70,
+          "y": 13,
+          "w": 180,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 128,
+        "anchorY": 307,
+        "bounds": {
+          "x": 61,
+          "y": 14,
+          "w": 197,
+          "h": 294
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 131,
+        "anchorY": 307,
+        "bounds": {
+          "x": 60,
+          "y": 13,
+          "w": 199,
+          "h": 295
+        }
+      }
+    ]
+  },
+  "yungsnowVictory": {
+    "sourceFighter": "yungsnow",
+    "reuse": {
+      "key": "yungsnow",
+      "indices": [
+        0,
+        12,
+        13,
+        12,
+        13,
+        12
+      ]
+    }
+  },
+  "queenbeeVictory": {
+    "sourceFighter": "queenbee",
+    "reuse": {
+      "key": "queenbee",
+      "indices": [
+        0,
+        9,
+        11,
+        9,
+        11,
+        11
+      ]
+    }
+  },
+  "breezyVictory": {
+    "src": "assets/victory/breezy.webp",
+    "sourceFighter": "breezy",
+    "referenceHeight": 293.44,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 173,
+        "anchorY": 307,
+        "bounds": {
+          "x": 81,
+          "y": 12,
+          "w": 157,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 116,
+        "anchorY": 307,
+        "bounds": {
+          "x": 70,
+          "y": 14,
+          "w": 179,
+          "h": 294
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 104,
+        "anchorY": 307,
+        "bounds": {
+          "x": 59,
+          "y": 15,
+          "w": 202,
+          "h": 293
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 176,
+        "anchorY": 307,
+        "bounds": {
+          "x": 50,
+          "y": 17,
+          "w": 220,
+          "h": 291
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 182,
+        "anchorY": 307,
+        "bounds": {
+          "x": 74,
+          "y": 15,
+          "w": 171,
+          "h": 293
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 178,
+        "anchorY": 307,
+        "bounds": {
+          "x": 78,
+          "y": 12,
+          "w": 163,
+          "h": 296
+        }
+      }
+    ]
+  },
+  "joosieVictory": {
+    "src": "assets/victory/joosie.webp",
+    "sourceFighter": "joosie",
+    "referenceHeight": 292.81,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 134,
+        "anchorY": 307,
+        "bounds": {
+          "x": 64,
+          "y": 13,
+          "w": 191,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 136,
+        "anchorY": 306,
+        "bounds": {
+          "x": 63,
+          "y": 13,
+          "w": 193,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 166,
+        "anchorY": 307,
+        "bounds": {
+          "x": 66,
+          "y": 13,
+          "w": 188,
+          "h": 295
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 163,
+        "anchorY": 307,
+        "bounds": {
+          "x": 62,
+          "y": 13,
+          "w": 196,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 159,
+        "anchorY": 307,
+        "bounds": {
+          "x": 52,
+          "y": 13,
+          "w": 216,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 175,
+        "anchorY": 307,
+        "bounds": {
+          "x": 42,
+          "y": 12,
+          "w": 236,
+          "h": 296
+        }
+      }
+    ]
+  },
+  "justgingerVictory": {
+    "src": "assets/victory/justginger.webp",
+    "sourceFighter": "justginger",
+    "referenceHeight": 293.45,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 192,
+        "anchorY": 307,
+        "bounds": {
+          "x": 69,
+          "y": 12,
+          "w": 181,
+          "h": 296
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 192,
+        "anchorY": 307,
+        "bounds": {
+          "x": 69,
+          "y": 13,
+          "w": 182,
+          "h": 295
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 194,
+        "anchorY": 307,
+        "bounds": {
+          "x": 68,
+          "y": 12,
+          "w": 184,
+          "h": 296
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 191,
+        "anchorY": 307,
+        "bounds": {
+          "x": 69,
+          "y": 13,
+          "w": 182,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 190,
+        "anchorY": 307,
+        "bounds": {
+          "x": 68,
+          "y": 12,
+          "w": 183,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 188,
+        "anchorY": 307,
+        "bounds": {
+          "x": 66,
+          "y": 12,
+          "w": 188,
+          "h": 296
+        }
+      }
+    ]
+  },
+  "miketysonVictory": {
+    "src": "assets/victory/miketyson.webp",
+    "sourceFighter": "miketyson",
+    "referenceHeight": 266.58,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 158,
+        "anchorY": 307,
+        "bounds": {
+          "x": 50,
+          "y": 39,
+          "w": 219,
+          "h": 269
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 163,
+        "anchorY": 307,
+        "bounds": {
+          "x": 48,
+          "y": 40,
+          "w": 223,
+          "h": 268
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 165,
+        "anchorY": 307,
+        "bounds": {
+          "x": 48,
+          "y": 43,
+          "w": 224,
+          "h": 265
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 170,
+        "anchorY": 307,
+        "bounds": {
+          "x": 46,
+          "y": 28,
+          "w": 228,
+          "h": 280
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 143,
+        "anchorY": 307,
+        "bounds": {
+          "x": 41,
+          "y": 12,
+          "w": 238,
+          "h": 296
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 176,
+        "anchorY": 307,
+        "bounds": {
+          "x": 38,
+          "y": 19,
+          "w": 243,
+          "h": 289
+        }
+      }
+    ]
+  },
+  "damedashVictory": {
+    "sourceFighter": "damedash",
+    "reuse": {
+      "key": "damedash",
+      "indices": [
+        0,
+        1,
+        14,
+        15,
+        1,
+        0
+      ]
+    }
+  },
+  "diddyVictory": {
+    "sourceFighter": "diddy",
+    "reuse": {
+      "key": "diddy",
+      "indices": [
+        0,
+        47,
+        48,
+        49,
+        50,
+        50
+      ]
+    }
+  },
+  "guccimaneVictory": {
+    "sourceFighter": "guccimane",
+    "reuse": {
+      "key": "guccimane",
+      "indices": [
+        0,
+        12,
+        13,
+        14,
+        15,
+        15
+      ]
+    }
+  },
+  "nickiminajVictory": {
+    "src": "assets/victory/nickiminaj.webp",
+    "sourceFighter": "nickiminaj",
+    "referenceHeight": 289.33,
+    "frames": [
+      {
+        "x": 0,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 174,
+        "anchorY": 307,
+        "bounds": {
+          "x": 85,
+          "y": 16,
+          "w": 150,
+          "h": 292
+        }
+      },
+      {
+        "x": 320,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 165,
+        "anchorY": 307,
+        "bounds": {
+          "x": 61,
+          "y": 15,
+          "w": 198,
+          "h": 293
+        }
+      },
+      {
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 320,
+        "anchorX": 160,
+        "anchorY": 307,
+        "bounds": {
+          "x": 61,
+          "y": 15,
+          "w": 197,
+          "h": 293
+        }
+      },
+      {
+        "x": 0,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 181,
+        "anchorY": 307,
+        "bounds": {
+          "x": 66,
+          "y": 13,
+          "w": 187,
+          "h": 295
+        }
+      },
+      {
+        "x": 320,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 167,
+        "anchorY": 306,
+        "bounds": {
+          "x": 53,
+          "y": 14,
+          "w": 214,
+          "h": 294
+        }
+      },
+      {
+        "x": 640,
+        "y": 320,
+        "w": 320,
+        "h": 320,
+        "anchorX": 176,
+        "anchorY": 307,
+        "bounds": {
+          "x": 64,
+          "y": 12,
+          "w": 192,
+          "h": 296
+        }
+      }
+    ]
+  }
+}

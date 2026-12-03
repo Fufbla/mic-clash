@@ -1,0 +1,4 @@
+.victory-portrait{display:block;width:min(100%,320px);height:auto;max-height:210px;object-fit:contain;margin:4px auto 0}
+.victory-portrait[hidden]{display:none}
+.result-screen{overflow-y:auto}.result-card{margin:auto}.result-card h2{font-size:clamp(32px,7vw,62px)}
+@media(orientation:landscape) and (max-height:550px){.result-card:has(.victory-portrait:not([hidden])){display:grid;grid-template-columns:180px 1fr;gap:6px 16px;max-width:650px;padding:16px}.result-card .victory-portrait:not([hidden]){grid-column:1;grid-row:1/5;width:180px;align-self:center}.result-card:has(.victory-portrait:not([hidden]))>:not(canvas){grid-column:2}.result-card h2,.result-card p{margin:0}.result-card .dialog-actions{margin-top:8px}}

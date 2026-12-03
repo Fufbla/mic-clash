@@ -1,5 +1,8 @@
 import {DefensePresentation} from './defense.js';
 const defensePresentation=new DefensePresentation();
+import {VictoryPresentation,victoryFrame,VICTORY_STAGE_SECONDS} from './victory.js';
+const victoryPresentation=new VictoryPresentation();
+let victoryAtlas=null;const victoryLoads=new Map();
 import {uppercutPose} from './uppercuts.js';
 import {NICKI,nickiPose,nickiDefeatPose,drawNicki,nickiSpeech} from './nicki-minaj.js?v=nicki-barbz-1';
 import {GUCCI,gucciPose,drawGucci,squadSprite,warmSquadSprites} from './gucci-squad-ground.js?v=1';
@@ -581,6 +584,9 @@ async function loadAssets() {
   const defense=await fetch(new URL('./assets/defense/atlas.json',import.meta.url));
   if(!defense.ok)throw new Error('Defense sprites could not be loaded.');
   Object.assign(atlas,await defense.json());
+  const victories=await fetch(new URL('./assets/victory/atlas.json',import.meta.url));
+  if(!victories.ok)throw new Error('Victory sprites could not be loaded.');
+  victoryAtlas=await victories.json();
   await Promise.all(Object.values(atlas).filter(v => v && v.src).map(async entry => {
     const img = new Image(); img.decoding = 'async';
     await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = new URL(entry.src, import.meta.url).href; });
@@ -593,11 +599,21 @@ async function loadAssets() {
   await Promise.all(Object.values(atlas).flatMap(entry=>(entry?.frames||[]).filter(spec=>spec.src).map(async spec=>{spec.image=await separateImages.get(spec.src);})));
   atlas.diddy=await loadDiddyAssets(import.meta.url);
   state.assets = atlas;
+  await Promise.all([loadVictory(state.selected),loadVictory(state.opponent)]);
   warmSquadSprites(index=>frame('guccimane',index));
   state.ready = true;
   updateLobby();
   renderPortraits();
 }
+
+// Load only the selected fighters' celebrations at startup.
+function loadVictory(type){
+ const key=type+'Victory',entry=victoryAtlas?.[key];if(!entry||!state.assets)return Promise.resolve();
+ if(victoryLoads.has(key))return victoryLoads.get(key);
+ if(entry.reuse){const base=state.assets[entry.reuse.key];if(!base)return Promise.reject(new Error('Missing victory source: '+type));state.assets[key]={...base,frames:entry.reuse.indices.map(i=>base.frames[i])};const done=Promise.resolve();victoryLoads.set(key,done);return done;}
+ const pending=new Promise((resolve,reject)=>{const img=new Image();img.decoding='async';img.onload=()=>{state.assets[key]={...entry,image:img};resolve();};img.onerror=()=>{victoryLoads.delete(key);reject(new Error('Victory sprite unavailable: '+type));};img.src=new URL(entry.src,import.meta.url).href;});victoryLoads.set(key,pending);return pending;
+}
+function warmVictories(...types){for(const type of types)loadVictory(type).catch(()=>{});}
 
 function frame(asset, index) {
   if (!state.assets?.[asset]) return null;
@@ -653,6 +669,7 @@ function renderPortraits() {
 
 function selectFighter(type, player = state.selectingPlayer) {
   if (!META[type]) return;
+  warmVictories(type);
   if (state.mode !== 'local') player = 0;
   state[player ? 'opponent' : 'selected'] = type;
   state.playersReady[player] = false;
@@ -816,6 +833,7 @@ function beginFight(p1 = state.selected, p2 = state.opponent) {
   if (state.mode === 'online') resetNetworkFrames();
   state.playersReady = [false, false];
   const opponent = state.game.fighters[1].type;
+  warmVictories(p1,opponent);state.resultShownAt=null;
   state.cameraX = 640; state.cameraWidth = 1280;
   document.documentElement.style.setProperty('--p1-accent', META[p1].color);
   document.documentElement.style.setProperty('--p2-accent', META[opponent].color);
@@ -868,8 +886,18 @@ function showResults() {
   const winner = state.game.winner;
   $('resultTitle').textContent = winner === 'draw' ? 'Draw!' : state.mode === 'online' ? (winner === 'p' + (ownIndex() + 1) ? 'You win!' : 'Round lost') : state.mode === 'local' ? `Player ${winner === 'p1' ? 1 : 2} wins!` : winner === 'p1' ? 'You win!' : 'Round lost';
   const won = state.game.fighters.find(f => f.id === winner);
+  if(state.phase!=='result')state.resultShownAt=state.defenseTime;
+  $('victoryPortrait').hidden=!won;
+  if(won){warmVictories(won.type);$('victoryPortrait').setAttribute('aria-label',META[won.type].name+' victory celebration');}
   $('resultMessage').textContent = won ? `${META[won.type].name} takes the round. Ready for a rematch?` : 'Both fighters held their ground. Run it back.';
   setPhase('result'); $('phaseText').textContent = 'Round complete';
+}
+
+function drawResultVictory(){
+ if(state.phase!=='result')return;const f=state.game?.fighters.find(f=>f.id===state.game.winner),c=$('victoryPortrait');if(!f||!c)return;
+ const key=f.type+'Victory',entry=state.assets?.[key],g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);if(!entry)return;
+ const index=victoryFrame(state.defenseTime-(state.resultShownAt??state.defenseTime),true),s=frame(key,index);if(!s)return;
+ const scale=Math.min(340/entry.referenceHeight,620/s.w,380/s.h);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(s.image,c.width/2-s.anchorX*scale,c.height-10-s.anchorY*scale,s.w*scale,s.h*scale);c.dataset.fighter=f.type;c.dataset.frame=String(index);
 }
 
 document.querySelectorAll('[data-fighter]').forEach(el => el.addEventListener('click', () => selectFighter(el.dataset.fighter)));
@@ -1679,6 +1707,8 @@ function drawFighter(f) {
   if(f.type==='boat' && state.game.specials.some(s=>s.kind===BOAT.kind&&s.owner===f.id&&s.visible))return;
   // The captured fighter is drawn once, held at the actual mouth, below.
   if (f.inCar || f.grabbedBy) return;
+  const victory=victoryPresentation.sample(f,state.game,state.defenseTime,state.assets);
+  if(victory)f={...f,state:'idle',stateTime:0,attackProgress:0,flipRemaining:0,flipProgress:0};
   const defense=defensePresentation.sample(f,state.game,state.defenseTime,state.assets);
   // Finish drawn defeats after a frozen final snapshot, including timeout losers.
   if(defense.defeated)f={...f,state:'ko',stateTime:Math.max(f.state==='ko'?f.stateTime:0,defense.age)};
@@ -1739,17 +1769,18 @@ function drawFighter(f) {
   const comboPose = uppercutPose(f);
   if (comboPose) ({key,index} = comboPose);
   if(defense.pose)({key,index}=defense.pose);
+  if(victory?.pose)({key,index}=victory.pose);
   const originalSprite = frame(key, index), base = frame(key, 0); if (!originalSprite || !base) return;
   const s = f.type==='nickiminaj' && f.state==='punch' && index===17
     ? nickiPurseStrike(originalSprite, f.attackProgress) : originalSprite;
   // The flip frames share a body-center anchor and an upright reference height,
   // so compact tucks stay compact rather than being stretched to standing size.
-  const scale = 215 * (state.game.specials.find(s=>s.kind==='giantSmash'&&s.owner===f.id)?.scale||1) / (defense.pose || comboPose || f.type === 'nickiminaj' || f.type === 'guccimane' || f.type === 'diddy' || f.type === 'damedash' || f.type === 'miketyson' || f.type === 'justginger' || f.type === 'joosie' || f.type === 'breezy' || f.type === 'queenbee' || f.type === 'yungsnow' || f.type === 'boat' || f.type === 'trinigold' || f.type === 'treeyawl' || f.type === 'ooousaber' || f.type === 'fuedfam' || f.type === 'charles' || NEON_FIGHTERS[f.type] || ASCENSION_FIGHTERS[f.type] || GAUNTLET_FIGHTERS[f.type] || RUSH_FIGHTERS[f.type] || EXECUTIVE_FIGHTERS[f.type] || flipping || key === 'snitchyCall' || ['getit', 'loudbull', 'fatboi', 'icespice', 'hehaw', 'dr-no-bunnies', 'cantrap', 'smackprince', 'babybigfists', 'mooja', 'cranes', 'demon', 'ocrrrrr'].includes(f.type) ? state.assets[key].referenceHeight : base.h);
+  const scale = 215 * (state.game.specials.find(s=>s.kind==='giantSmash'&&s.owner===f.id)?.scale||1) / (victory?.pose || defense.pose || comboPose || f.type === 'nickiminaj' || f.type === 'guccimane' || f.type === 'diddy' || f.type === 'damedash' || f.type === 'miketyson' || f.type === 'justginger' || f.type === 'joosie' || f.type === 'breezy' || f.type === 'queenbee' || f.type === 'yungsnow' || f.type === 'boat' || f.type === 'trinigold' || f.type === 'treeyawl' || f.type === 'ooousaber' || f.type === 'fuedfam' || f.type === 'charles' || NEON_FIGHTERS[f.type] || ASCENSION_FIGHTERS[f.type] || GAUNTLET_FIGHTERS[f.type] || RUSH_FIGHTERS[f.type] || EXECUTIVE_FIGHTERS[f.type] || flipping || key === 'snitchyCall' || ['getit', 'loudbull', 'fatboi', 'icespice', 'hehaw', 'dr-no-bunnies', 'cantrap', 'smackprince', 'babybigfists', 'mooja', 'cranes', 'demon', 'ocrrrrr'].includes(f.type) ? state.assets[key].referenceHeight : base.h);
   ctx.save();
   const shadowScale = Math.max(.45, 1 - f.y / 450);
   ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(f.x, GROUND + 4, 61 * shadowScale, 10 * shadowScale, 0, 0, Math.PI * 2); ctx.fill();
   if (f.meter >= 100) { ctx.strokeStyle = META[f.type].color; ctx.globalAlpha = .5 + Math.sin(state.time * 5) * .15; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(f.x, GROUND + 4, 66, 13, 0, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1; }
-  const visualY=defense.y;
+  const visualY=victory ? victory.y : defense.y;
   ctx.translate(f.x, GROUND - visualY); ctx.scale(flipping ? (f.flipDirection || f.facing) : f.type === 'demon' && demonSprite(f).lookAway ? -f.facing : f.facing, 1);
   if (flipping) ctx.translate(0, -108);
   // All defeat silhouettes are drawn poses. Never rotate the entire fighter.
@@ -2441,7 +2472,7 @@ function loop(now) {
     }
     processEvents(); sound.tick();
     if (state.mode !== 'online' || now-net.lastHud >= 40 || state.game?.over) { updateHUD(); net.lastHud=now; }
-    if (state.game?.over) { state.resultDelay += dt; if (state.resultDelay > .9) showResults(); }
+    if (state.game?.over) { state.resultDelay += dt; if (state.resultDelay > (state.game.winner==='draw'?.9:VICTORY_STAGE_SECONDS)) showResults(); }
   }
   onlineSnapshot(now);
   // Guest display uses smoothed positions; gameplay/HUD retain host authority.
@@ -2451,6 +2482,7 @@ function loop(now) {
     fighters.forEach((f,i)=>Object.assign(f,visual[i]));
     try { draw(dt); } finally { fighters.forEach((f,i)=>Object.assign(f,authoritative[i])); }
   } else draw(dt);
+  drawResultVictory();
 }
 
 selectFighter('owl'); setPhase('select');

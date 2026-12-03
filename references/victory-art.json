@@ -1,0 +1,333 @@
+{
+  "drawnSheets": 43,
+  "drawnFrames": 258,
+  "existingPoseSequences": {
+    "queenbee": [
+      "queenbee",
+      [
+        0,
+        9,
+        11,
+        9,
+        11,
+        11
+      ]
+    ],
+    "yungsnow": [
+      "yungsnow",
+      [
+        0,
+        12,
+        13,
+        12,
+        13,
+        12
+      ]
+    ],
+    "damedash": [
+      "damedash",
+      [
+        0,
+        1,
+        14,
+        15,
+        1,
+        0
+      ]
+    ],
+    "diddy": [
+      "diddy",
+      [
+        0,
+        47,
+        48,
+        49,
+        50,
+        50
+      ]
+    ],
+    "guccimane": [
+      "guccimane",
+      [
+        0,
+        12,
+        13,
+        14,
+        15,
+        15
+      ]
+    ],
+    "smokelord": [
+      "smokelordActions",
+      [
+        8,
+        9,
+        10,
+        13,
+        14,
+        15
+      ]
+    ]
+  },
+  "reason": "Recovery uses completed artwork only. Five sheets were unfinished; Wiz uses original special poses because the generated prop was incorrect. No regeneration.",
+  "sheets": [
+    {
+      "id": "owl",
+      "name": "Drake",
+      "library_file_id": "libfile_33e43a6c0bcc81918d8b221cd9f0ed3d",
+      "sourceSHA256": "dd3ddb32985308d0618c51d789bf092a17ea7b68419010895a0d533afc98631f"
+    },
+    {
+      "id": "coupe",
+      "name": "J. Cole",
+      "library_file_id": "libfile_5ca3a39fcc6c8191991ac178cf8e5ffb",
+      "sourceSHA256": "dab70665a4a7cf9081661919e3a50aa90eb74d89cd199468c566b0b0eb4f4fe3"
+    },
+    {
+      "id": "karate",
+      "name": "Kendrick Lamar",
+      "library_file_id": "libfile_7b489dcb94b081919d016d22285f9a89",
+      "sourceSHA256": "bf2d532443ac4687895c5a8b0490093cc38160c34f86aa82bcc7d17ed5c2c826"
+    },
+    {
+      "id": "snitchy",
+      "name": "6ix9ine",
+      "library_file_id": "libfile_86068530a99c819190808f27eae3d85d",
+      "sourceSHA256": "8c56ba66e1492e90977501d3d55a731126e20f6ff59b027e5cc0d1a7ba3e65ca"
+    },
+    {
+      "id": "getit",
+      "name": "Sexyyy Red",
+      "library_file_id": "libfile_8902c5a0dda4819183f657cdf6d6de48",
+      "sourceSHA256": "6a524fe7679f0c59dbd671ac2652cd6d765fe9ac91a0aa968eef151cd5c5e701"
+    },
+    {
+      "id": "loudbull",
+      "name": "Meek Mill",
+      "library_file_id": "libfile_bb9e9ee9d4e8819196be37ee9f707fd9",
+      "sourceSHA256": "764f25c03217d770a7f5cf0a915795c3e89c0e94f37146d4f46c21eaaf59955c"
+    },
+    {
+      "id": "fatboi",
+      "name": "Rick Ross",
+      "library_file_id": "libfile_aaa6fca7fed48191aa94eb9ec31c14c7",
+      "sourceSHA256": "131e4c2aa097a17ddae658612fb186c927a25ef775e538e90233410178e50903"
+    },
+    {
+      "id": "icespice",
+      "name": "Ice Spice",
+      "library_file_id": "libfile_b3219b77f9d08191b6becf757e7abc7f",
+      "sourceSHA256": "bebb8acec51000d12359a48c7d6cd09b20279ed8eaad273bf09394d8414874ae"
+    },
+    {
+      "id": "hehaw",
+      "name": "Megan Thee Stallion",
+      "library_file_id": "libfile_7fc7228e06cc8191abb9c15cc8a08847",
+      "sourceSHA256": "2495045b05666b7baaa5ea482377419babc57e7679aa41d635cc2652e1813600"
+    },
+    {
+      "id": "dr-no-bunnies",
+      "name": "Dr. Umar Johnson",
+      "library_file_id": "libfile_b4d028332b1c81918bf74192a0eef5a5",
+      "sourceSHA256": "d9e682e9c9e2de14aeab401e401646772f41656f5d4c7f5e43a9ac512582be12"
+    },
+    {
+      "id": "cantrap",
+      "name": "Nick Cannon",
+      "library_file_id": "libfile_be8190aa3f4881918a7a283cd1213098",
+      "sourceSHA256": "fb4dba08d007433ad441ecfd8aea48e59b3cb296442914d16d85d0b0e065c2ba"
+    },
+    {
+      "id": "smackprince",
+      "name": "Will Smith",
+      "library_file_id": "libfile_6b2ede52ee3c8191bb3bef6e92d2985d",
+      "sourceSHA256": "88508b0dc2e8708536a1df3b68d2a60078d82adef965434b4656c943f956844f"
+    },
+    {
+      "id": "babybigfists",
+      "name": "DaBaby",
+      "library_file_id": "libfile_c0179b6b9d208191b96c4f633d7b2560",
+      "sourceSHA256": "8368ed48f65e033af06cff7ff9ccd0da4a3a2403cef401c513622777675aa5d6"
+    },
+    {
+      "id": "mooja",
+      "name": "Doja Cat",
+      "library_file_id": "libfile_e207848d03748191bb2c9993515a3523",
+      "sourceSHA256": "58b5a48c3d711e2309d6d4678ba1808830fec221fb029c513c18af76c6b09bfa"
+    },
+    {
+      "id": "cranes",
+      "name": "Solange",
+      "library_file_id": "libfile_96d0f3536dd88191a4b38556cb239d38",
+      "sourceSHA256": "536b9d3d66b0aed748d88f70d28e40297e1cff43055b3386aeba1feff145b452"
+    },
+    {
+      "id": "demon",
+      "name": "Lil Durk",
+      "library_file_id": "libfile_4c9bd16ca1bc81919a03f178f552dffa",
+      "sourceSHA256": "773968b98d8ee0ecfbb225a8361967d713fe7cef2db78e440473c7af4f9e3191"
+    },
+    {
+      "id": "ocrrrrr",
+      "name": "Cardi B",
+      "library_file_id": "libfile_c7bf22b8da0c8191afb009c16006782a",
+      "sourceSHA256": "40b2b2aa9a80069e926d6f2805e5778da425ff5c849e1b3a91214f6f9b63da31"
+    },
+    {
+      "id": "president",
+      "name": "Obama",
+      "library_file_id": "libfile_fab9452dbe18819180f188230df61940",
+      "sourceSHA256": "3e2d5af7c346a41d9a62846860bd0a73a4ab6a488cd27a97915750e53e5e981a"
+    },
+    {
+      "id": "owhinny",
+      "name": "Oprah",
+      "library_file_id": "libfile_1aca65c8da908191ba26ab6bd25b82d4",
+      "sourceSHA256": "8ae1953aaae6547d771f16517a3a7d50ba948e3b4b44eec403cd4bf0fdcb68c1"
+    },
+    {
+      "id": "roboking",
+      "name": "Elon Musk",
+      "library_file_id": "libfile_e32d9b210b5081918096c4a142171a10",
+      "sourceSHA256": "28c1c15461eb5e06327832e2bfdfc4696351bb31c9a472fccf1c7763a0cbaad1"
+    },
+    {
+      "id": "quickfast",
+      "name": "iShowSpeed",
+      "library_file_id": "libfile_95e5898a39ec8191bb2691963de8fc2e",
+      "sourceSHA256": "26ea247c2388edecf13df829e1ee6455166d02d3da147b1a1bbb9649b7381ac6"
+    },
+    {
+      "id": "sassyt",
+      "name": "Young Thug",
+      "library_file_id": "libfile_7940371f92a8819190a3cad0b535cdc4",
+      "sourceSHA256": "477062963c1be3509cb2da71c499ea602b5581b7e085209d0edf30a0b25554a0"
+    },
+    {
+      "id": "jminors",
+      "name": "Jonathan Majors",
+      "library_file_id": "libfile_328c3876ff7881919680dede21d830ed",
+      "sourceSHA256": "d1568b865dfd962bdaae31fae61dff9706c350a084bcc73a19e0dc58eda34604"
+    },
+    {
+      "id": "bigmumble",
+      "name": "Shaq",
+      "library_file_id": "libfile_139fde0189b08191a0f29bff1d732e17",
+      "sourceSHA256": "35b139eeb4d95adcc06618c174e179e2e7cfa1cf93a1974b95395d0427a4b5aa"
+    },
+    {
+      "id": "djbeigey",
+      "name": "Dj Envy",
+      "library_file_id": "libfile_6465c5ca50748191b9929ac3ed0dfd2d",
+      "sourceSHA256": "8bc28912ad94a1bd2b1a2ff7e1cc8626fd55e9773d10d2729e0021ec3bd83486"
+    },
+    {
+      "id": "nobuttons",
+      "name": "Joe Budden",
+      "library_file_id": "libfile_79cc2b8084a08191826afd84fe8c8de1",
+      "sourceSHA256": "0d1eff090567710a4d8383ae31d196e97602ba8e3cd6c577dbc19349a8b247b8"
+    },
+    {
+      "id": "eynakeast",
+      "name": "Ye",
+      "library_file_id": "libfile_cdba08dd3bec819191de311346f89f6e",
+      "sourceSHA256": "6f75bd3531e9cadc32ce3f55bfec9e3157b4a249595a6777854b2b9115bcca92"
+    },
+    {
+      "id": "goat",
+      "name": "Jay-Z",
+      "library_file_id": "libfile_2421a272d3ac8191a53f2b4d4dbb9364",
+      "sourceSHA256": "e6c2bfb7ab457646fb5bb3602761129850fc42b6d7372d203d6ac7b4ec5d5265"
+    },
+    {
+      "id": "taytay",
+      "name": "Taylor Swift",
+      "library_file_id": "libfile_fc794be82ed08191a1a8a2629fc495a2",
+      "sourceSHA256": "fa8b2a5f4a9c25f22e4088fba546ec2f8d52006206f7dfef1021a097de04f858"
+    },
+    {
+      "id": "czr",
+      "name": "SZA",
+      "library_file_id": "libfile_f4d26e62479081918ed3e64aa427a44b",
+      "sourceSHA256": "f800c6ae6e3d85c89a21bda52dddbe44db58ad0ad6668ff524c43516914fe8d8"
+    },
+    {
+      "id": "shannondull",
+      "name": "Shannon Sharp",
+      "library_file_id": "libfile_1395598f0a1c81919ee364cf209bd4df",
+      "sourceSHA256": "5911afae5fb4c664673578f2a88f3ec32858218a51a34315ed8c087e1b6a35ba"
+    },
+    {
+      "id": "redrolls",
+      "name": "The Game",
+      "library_file_id": "libfile_bd7e0c916498819189c014fbc40051a7",
+      "sourceSHA256": "0936f82cf2acfdc9160c4641ba3e33d740bcc89196db301408f3b7aa9033d47c"
+    },
+    {
+      "id": "charles",
+      "name": "Charleston White",
+      "library_file_id": "libfile_044739210f10819199cad2913626dea1",
+      "sourceSHA256": "a93e87c006b7fa58356b616e1d5c6e6155027b137450646ab88cfc2216becde9"
+    },
+    {
+      "id": "fuedfam",
+      "name": "Steve Harvey",
+      "library_file_id": "libfile_011c60e74888819191eadec8d56444b0",
+      "sourceSHA256": "b23e472c445032e53af389558f33dbf612ba2f2c80086a6ed6a53ea68a6226b2"
+    },
+    {
+      "id": "ooousaber",
+      "name": "Young M.A.",
+      "library_file_id": "libfile_1dac715f64c0819194954ed0ebbb1a35",
+      "sourceSHA256": "3f44500c5e83750b0060288052eafe87204aa7d173917eb0b0655a08c88d937f"
+    },
+    {
+      "id": "treeyawl",
+      "name": "Birdman",
+      "library_file_id": "libfile_025bfac972048191b87ede2c6b5386de",
+      "sourceSHA256": "f8722f390e2e0fc368eb6999e3064d165727193d73a8a393d6520700e80fa00c"
+    },
+    {
+      "id": "trinigold",
+      "name": "Trinidad James",
+      "library_file_id": "libfile_49363e4211f48191b4a63c6901ed21d7",
+      "sourceSHA256": "251081e677d78a57c375891693c303005beda286055b6f274c31fff0458e8bef"
+    },
+    {
+      "id": "boat",
+      "name": "Lil Yachty",
+      "library_file_id": "libfile_b42e77eca6f08191a53531b3fb45cfc2",
+      "sourceSHA256": "3a8ecd6993dbb59858ba9ba0fdc72aa4448409542fd1b91bc5082eae529fecd2"
+    },
+    {
+      "id": "breezy",
+      "name": "Chris Brown",
+      "library_file_id": "libfile_810632e6ca6c8191bde034905bd2e97c",
+      "sourceSHA256": "402d9aba345e5847917d7b9b6aeb7d8d9f880d98e04aa4fc272e884ef8bf7814"
+    },
+    {
+      "id": "joosie",
+      "name": "Jussie Smollet",
+      "library_file_id": "libfile_489ec908b02881918f2558a9cb0ce704",
+      "sourceSHA256": "4b24be23dc4d78aaea83ef8ad38c09b5a09deb9319e98c49e5c8cb204e8e374e"
+    },
+    {
+      "id": "justginger",
+      "name": "Rory",
+      "library_file_id": "libfile_feae581afc44819182a7339065773859",
+      "sourceSHA256": "7f1a5d8ae1a2824e94db1af44352709385cb738ebc6f9055b88ea5a00f151ae8"
+    },
+    {
+      "id": "miketyson",
+      "name": "Mike Tyson",
+      "library_file_id": "libfile_69276473437c8191b7bff3b06b0d2b9b",
+      "sourceSHA256": "4b3fe90f2811a4560ca87a289186da8b9ba527a75642c466ab2162dc54fb3b60"
+    },
+    {
+      "id": "nickiminaj",
+      "name": "Nicki Minaj",
+      "library_file_id": "libfile_dd6fddec30d88191aa6f30d7a3757e93",
+      "sourceSHA256": "173707861eb8f95d73e0defa4a59203f3acccf20263bbc7d1d1939f89f2d99c9"
+    }
+  ]
+}
