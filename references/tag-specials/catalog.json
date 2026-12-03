@@ -1,0 +1,482 @@
+{
+  "baseCommit": "645967ee218a576d0cff266cf53c3734e35a04ed",
+  "fighters": {
+    "justginger": "Rory",
+    "joosie": "Jussie Smollet",
+    "breezy": "Chris Brown",
+    "queenbee": "Beyonc\u00e9",
+    "yungsnow": "Young Jeezy",
+    "boat": "Lil Yachty",
+    "trinigold": "Trinidad James",
+    "treeyawl": "Birdman",
+    "ooousaber": "Young M.A.",
+    "fuedfam": "Steve Harvey",
+    "charles": "Charleston White",
+    "czr": "SZA",
+    "shannondull": "Shannon Sharp",
+    "smokelord": "Wiz Khalifa",
+    "redrolls": "The Game",
+    "eynakeast": "Ye",
+    "goat": "Jay-Z",
+    "taytay": "Taylor Swift",
+    "bigmumble": "Shaq",
+    "djbeigey": "Dj Envy",
+    "nobuttons": "Joe Budden",
+    "quickfast": "iShowSpeed",
+    "sassyt": "Young Thug",
+    "jminors": "Jonathan Majors",
+    "president": "Obama",
+    "owhinny": "Oprah",
+    "roboking": "Elon Musk",
+    "owl": "Drake",
+    "coupe": "J. Cole",
+    "karate": "Kendrick Lamar",
+    "snitchy": "6ix9ine",
+    "getit": "Sexyyy Red",
+    "loudbull": "Meek Mill",
+    "fatboi": "Rick Ross",
+    "icespice": "Ice Spice",
+    "hehaw": "Megan Thee Stallion",
+    "dr-no-bunnies": "Dr. Umar Johnson",
+    "ocrrrrr": "Cardi B",
+    "demon": "Lil Durk",
+    "cranes": "Solange",
+    "mooja": "Doja Cat",
+    "babybigfists": "DaBaby",
+    "smackprince": "Will Smith",
+    "cantrap": "Nick Cannon",
+    "nickiminaj": "Nicki Minaj",
+    "guccimane": "Gucci Mane",
+    "diddy": "Diddy",
+    "damedash": "Dame Dash",
+    "miketyson": "Mike Tyson"
+  },
+  "fullSpecialDamage": {
+    "justginger": 46,
+    "joosie": 45,
+    "breezy": 48,
+    "queenbee": 48,
+    "yungsnow": 48,
+    "boat": 48,
+    "trinigold": 48,
+    "treeyawl": 48,
+    "ooousaber": 48,
+    "fuedfam": 48,
+    "charles": 48,
+    "czr": 48,
+    "shannondull": 48,
+    "smokelord": 48,
+    "redrolls": 48,
+    "eynakeast": 48,
+    "goat": 48,
+    "taytay": 48,
+    "bigmumble": 48,
+    "djbeigey": 48,
+    "nobuttons": 48,
+    "quickfast": 48,
+    "sassyt": 48,
+    "jminors": 48,
+    "president": 48,
+    "owhinny": 48,
+    "roboking": 48,
+    "owl": 30,
+    "coupe": 36,
+    "karate": 36,
+    "snitchy": 36,
+    "getit": 36,
+    "loudbull": 36,
+    "fatboi": 36,
+    "icespice": 48,
+    "hehaw": 48,
+    "dr-no-bunnies": 48,
+    "ocrrrrr": 48,
+    "demon": 48,
+    "cranes": 48,
+    "mooja": 48,
+    "babybigfists": 48,
+    "smackprince": 48,
+    "cantrap": 48,
+    "nickiminaj": 48,
+    "guccimane": 48,
+    "diddy": 35,
+    "damedash": 35,
+    "miketyson": 35
+  },
+  "pairs": [
+    {
+      "id": "royal-swarm",
+      "number": 1,
+      "fighters": [
+        "goat",
+        "queenbee"
+      ],
+      "names": [
+        "Jay-Z",
+        "Beyonc\u00e9"
+      ],
+      "name": "Royal Swarm",
+      "duration": 4.4,
+      "brief": "Bees form a golden diamond; Jay-Z closes the sign and triggers a whiteout impact."
+    },
+    {
+      "id": "owl-barbie-blitz",
+      "number": 2,
+      "fighters": [
+        "owl",
+        "nickiminaj"
+      ],
+      "names": [
+        "Drake",
+        "Nicki Minaj"
+      ],
+      "name": "Owl & Barbie Blitz",
+      "duration": 4.4,
+      "brief": "Barbie assistants surround the opponent; owls weave through their strikes and converge in pink and purple."
+    },
+    {
+      "id": "coupe-counterattack",
+      "number": 3,
+      "fighters": [
+        "coupe",
+        "karate"
+      ],
+      "names": [
+        "J. Cole",
+        "Kendrick Lamar"
+      ],
+      "name": "Coupe Counterattack",
+      "duration": 4.4,
+      "brief": "The black coupe arrives; Kendrick jumps out and punches; the coupe returns for the finisher."
+    },
+    {
+      "id": "stallion-nail-storm",
+      "number": 4,
+      "fighters": [
+        "ocrrrrr",
+        "hehaw"
+      ],
+      "names": [
+        "Cardi B",
+        "Megan Thee Stallion"
+      ],
+      "name": "Stallion Nail Storm",
+      "duration": 4.4,
+      "brief": "Cardi extends nails around Megan\u2019s galloping stallion; the charging horse drives the pink slashes."
+    },
+    {
+      "id": "pretty-problem",
+      "number": 5,
+      "fighters": [
+        "icespice",
+        "getit"
+      ],
+      "names": [
+        "Ice Spice",
+        "Sexyyy Red"
+      ],
+      "name": "Pretty Problem",
+      "duration": 4.4,
+      "brief": "Ice Spice catches and tosses the opponent into Sexyyy Red\u2019s amplified sound waves."
+    },
+    {
+      "id": "boss-blast",
+      "number": 6,
+      "fighters": [
+        "fatboi",
+        "loudbull"
+      ],
+      "names": [
+        "Rick Ross",
+        "Meek Mill"
+      ],
+      "name": "Boss Blast",
+      "duration": 4.4,
+      "brief": "Rick Ross throws his original wing projectile into Meek\u2019s yell; the yell enlarges and accelerates it."
+    },
+    {
+      "id": "1017-blizzard",
+      "number": 7,
+      "fighters": [
+        "guccimane",
+        "yungsnow"
+      ],
+      "names": [
+        "Gucci Mane",
+        "Young Jeezy"
+      ],
+      "name": "1017 Blizzard",
+      "duration": 4.4,
+      "brief": "Gucci\u2019s original squad and Jeezy\u2019s snowmen coordinate rushes through snow into an icy finisher."
+    },
+    {
+      "id": "ghost-lowrider",
+      "number": 8,
+      "fighters": [
+        "eynakeast",
+        "redrolls"
+      ],
+      "names": [
+        "Ye",
+        "The Game"
+      ],
+      "name": "Ghost Lowrider",
+      "duration": 4.4,
+      "brief": "Ye\u2019s original ghosts wrap around and empower The Game\u2019s lowrider for a purple-red charge."
+    },
+    {
+      "id": "slime-bot",
+      "number": 9,
+      "fighters": [
+        "breezy",
+        "sassyt"
+      ],
+      "names": [
+        "Chris Brown",
+        "Young Thug"
+      ],
+      "name": "Slime Bot",
+      "duration": 4.4,
+      "brief": "Chris transforms into his original robot; Thug feeds it fictional slime energy for a green-blue beam."
+    },
+    {
+      "id": "clip-that",
+      "number": 10,
+      "fighters": [
+        "nobuttons",
+        "justginger"
+      ],
+      "names": [
+        "Joe Budden",
+        "Rory"
+      ],
+      "name": "Clip That!",
+      "duration": 4.4,
+      "brief": "Joe\u2019s original assistants coordinate their strikes with Rory\u2019s camera flash for a freeze-frame finisher."
+    },
+    {
+      "id": "executive-giveaway",
+      "number": 11,
+      "fighters": [
+        "president",
+        "owhinny"
+      ],
+      "names": [
+        "Obama",
+        "Oprah"
+      ],
+      "name": "Executive Giveaway",
+      "duration": 4.4,
+      "brief": "Money rain turns into golden energy around Obama\u2019s original fictional arcade airstrike."
+    },
+    {
+      "id": "giant-alley-oop",
+      "number": 12,
+      "fighters": [
+        "bigmumble",
+        "shannondull"
+      ],
+      "names": [
+        "Shaq",
+        "Shannon Sharp"
+      ],
+      "name": "Giant Alley-Oop",
+      "duration": 4.4,
+      "brief": "Shaq passes his basketball to giant Shannon, who catches it and slams it into the ground."
+    },
+    {
+      "id": "tiger-chase",
+      "number": 13,
+      "fighters": [
+        "miketyson",
+        "jminors"
+      ],
+      "names": [
+        "Mike Tyson",
+        "Jonathan Majors"
+      ],
+      "name": "Tiger Chase",
+      "duration": 4.4,
+      "brief": "Tyson\u2019s original tiger runs alongside Jonathan\u2019s pursuit into a synchronized impact."
+    },
+    {
+      "id": "splash-cyclone",
+      "number": 14,
+      "fighters": [
+        "diddy",
+        "damedash"
+      ],
+      "names": [
+        "Diddy",
+        "Dame Dash"
+      ],
+      "name": "Splash Cyclone",
+      "duration": 4.4,
+      "brief": "Fictional blue splash projectiles gather in Dame\u2019s sneeze whirlwind and launch as a cyclone."
+    },
+    {
+      "id": "wild-smack",
+      "number": 15,
+      "fighters": [
+        "smackprince",
+        "cantrap"
+      ],
+      "names": [
+        "Will Smith",
+        "Nick Cannon"
+      ],
+      "name": "Wild Smack",
+      "duration": 4.4,
+      "brief": "Nick\u2019s original crew set up the opponent; Will changes into his special suit for the finishing smack."
+    },
+    {
+      "id": "final-answer",
+      "number": 16,
+      "fighters": [
+        "dr-no-bunnies",
+        "fuedfam"
+      ],
+      "names": [
+        "Dr. Umar Johnson",
+        "Steve Harvey"
+      ],
+      "name": "Final Answer",
+      "duration": 4.4,
+      "brief": "Umar\u2019s stylized belt impacts set up Steve\u2019s original board, which displays an X before dropping."
+    },
+    {
+      "id": "chaos-cloud",
+      "number": 17,
+      "fighters": [
+        "snitchy",
+        "charles"
+      ],
+      "names": [
+        "6ix9ine",
+        "Charleston White"
+      ],
+      "name": "Chaos Cloud",
+      "duration": 4.4,
+      "brief": "Original cartoon helpers and flashing arcade lights feed a fictional colorful energy cloud and rainbow-green shockwave."
+    },
+    {
+      "id": "giant-crew-rush",
+      "number": 18,
+      "fighters": [
+        "babybigfists",
+        "demon"
+      ],
+      "names": [
+        "DaBaby",
+        "Lil Durk"
+      ],
+      "name": "Giant Crew Rush",
+      "duration": 4.4,
+      "brief": "Durk\u2019s original masked crew strike in sequence; DaBaby enlarges both fists for a double smash."
+    },
+    {
+      "id": "alien-cow-invasion",
+      "number": 19,
+      "fighters": [
+        "czr",
+        "mooja"
+      ],
+      "names": [
+        "SZA",
+        "Doja Cat"
+      ],
+      "name": "Alien Cow Invasion",
+      "duration": 4.4,
+      "brief": "SZA and Doja transform; a cosmic vortex gathers milk missiles into a space barrage."
+    },
+    {
+      "id": "elevator-tackle",
+      "number": 20,
+      "fighters": [
+        "taytay",
+        "cranes"
+      ],
+      "names": [
+        "Taylor Swift",
+        "Solange"
+      ],
+      "name": "Elevator Tackle",
+      "duration": 4.4,
+      "brief": "Taylor\u2019s football helper tackles the opponent beneath Solange\u2019s original descending elevator."
+    },
+    {
+      "id": "dragon-boat-rush",
+      "number": 21,
+      "fighters": [
+        "treeyawl",
+        "boat"
+      ],
+      "names": [
+        "Birdman",
+        "Lil Yachty"
+      ],
+      "name": "Dragon Boat Rush",
+      "duration": 4.4,
+      "brief": "Birdman\u2019s dragon wraps around Yachty\u2019s original speedboat and powers a sweeping charge."
+    },
+    {
+      "id": "golden-cloud",
+      "number": 22,
+      "fighters": [
+        "smokelord",
+        "trinigold"
+      ],
+      "names": [
+        "Wiz Khalifa",
+        "Trinidad James"
+      ],
+      "name": "Golden Cloud",
+      "duration": 4.4,
+      "brief": "Trinidad\u2019s original golden chains spiral through Wiz\u2019s fantasy smoke into a golden tornado."
+    },
+    {
+      "id": "cyber-speed",
+      "number": 23,
+      "fighters": [
+        "roboking",
+        "quickfast"
+      ],
+      "names": [
+        "Elon Musk",
+        "iShowSpeed"
+      ],
+      "name": "Cyber Speed",
+      "duration": 4.4,
+      "brief": "The Cybertruck charges Speed with blue electricity before their synchronized high-speed attack."
+    },
+    {
+      "id": "saber-royce",
+      "number": 24,
+      "fighters": [
+        "djbeigey",
+        "ooousaber"
+      ],
+      "names": [
+        "Dj Envy",
+        "Young M.A."
+      ],
+      "name": "Saber Royce",
+      "duration": 4.4,
+      "brief": "Young M.A.\u2019s giant purple saber slash travels alongside Envy\u2019s original charging Rolls Royce."
+    },
+    {
+      "id": "double-assist-splash",
+      "number": 25,
+      "fighters": [
+        "diddy",
+        "joosie"
+      ],
+      "names": [
+        "Diddy",
+        "Jussie Smollet"
+      ],
+      "name": "Double Assist Splash",
+      "duration": 4.4,
+      "brief": "Jussie\u2019s original supporting fighters coordinate cartoon strikes with blue-purple fictional splash energy."
+    }
+  ]
+}
