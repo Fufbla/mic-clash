@@ -371,11 +371,11 @@ function actionDown(action) {
   if (action === 'punch') pressed.punchPressed = true;
   if (action === 'kick') pressed.kickPressed = true;
   if (action === 'special') {
-    if (presenting) showToast(`${META[state.game.fighters[ownIndex()].type].special} is still playing.`, 1.5);
-    else if (state.game.fighters[ownIndex()].meter < 100) showToast(state.game.fighters[ownIndex()].type==='trinigold' ? 'Land chain whips and kicks to fill your special meter.' : ['nickiminaj', 'guccimane', 'treeyawl', 'getit', 'dr-no-bunnies', 'smackprince', 'mooja', 'ocrrrrr', 'sassyt', 'czr'].includes(state.game.fighters[ownIndex()].type) ? 'Land slaps and kicks to fill your special meter.' : ['quickfast','bigmumble'].includes(state.game.fighters[ownIndex()].type) ? 'Land headbutts and kicks to fill your special meter.' : 'Land punches and kicks to fill your special meter.', 1.5);
-    else if (state.game.fighters[ownIndex()].type === 'dr-no-bunnies' && (Math.abs(state.game.fighters[ownIndex()].x - state.game.fighters[1-ownIndex()].x) > 285 || Math.abs(state.game.fighters[ownIndex()].y - state.game.fighters[1-ownIndex()].y) > 112)) showToast('Move closer for the belt slap. Your full meter is saved.', 1.8);
-    else if (state.game.fighters[ownIndex()].type === 'smackprince' && (Math.abs(state.game.fighters[ownIndex()].x - state.game.fighters[1-ownIndex()].x) > SMACK_UPGRADE.range || Math.abs(state.game.fighters[ownIndex()].y - state.game.fighters[1-ownIndex()].y) > 112)) showToast('Move closer for The Smack Upgrade. Your full meter is saved.', 1.8);
-    else if (state.game.fighters[ownIndex()].type === 'babybigfists' && (Math.abs(state.game.fighters[ownIndex()].x - state.game.fighters[1-ownIndex()].x) > GIANT_FISTS.range || Math.abs(state.game.fighters[ownIndex()].y - state.game.fighters[1-ownIndex()].y) > 112)) showToast('Move closer for Giant Fists. Your full meter is saved.', 1.8);
+    if (presenting) showToast('Your special is still playing.', 1.5);
+    else if (state.game.fighters[ownIndex()].meter < 100) showToast('Land hits to fill your special meter.', 1.5);
+    else if (state.game.fighters[ownIndex()].type === 'dr-no-bunnies' && (Math.abs(state.game.fighters[ownIndex()].x - state.game.fighters[1-ownIndex()].x) > 285 || Math.abs(state.game.fighters[ownIndex()].y - state.game.fighters[1-ownIndex()].y) > 112)) showToast('Move closer to use your special. Your full meter is saved.', 1.8);
+    else if (state.game.fighters[ownIndex()].type === 'smackprince' && (Math.abs(state.game.fighters[ownIndex()].x - state.game.fighters[1-ownIndex()].x) > SMACK_UPGRADE.range || Math.abs(state.game.fighters[ownIndex()].y - state.game.fighters[1-ownIndex()].y) > 112)) showToast('Move closer to use your special. Your full meter is saved.', 1.8);
+    else if (state.game.fighters[ownIndex()].type === 'babybigfists' && (Math.abs(state.game.fighters[ownIndex()].x - state.game.fighters[1-ownIndex()].x) > GIANT_FISTS.range || Math.abs(state.game.fighters[ownIndex()].y - state.game.fighters[1-ownIndex()].y) > 112)) showToast('Move closer to use your special. Your full meter is saved.', 1.8);
     else { pressed.specialPressed = true; state.specialBuffer = .65; }
   }
 }
@@ -847,10 +847,8 @@ function beginFight(p1 = state.selected, p2 = state.opponent) {
   canvas.setAttribute('aria-label', state.mode === 'local'
     ? 'Celebrity Gauntlet local two-player arena. Each controller moves its own fighter. Menu or Options pauses the round.'
     : 'Celebrity Gauntlet fighting arena. Use the left analog stick and four action buttons, keyboard, or a controller.');
-  const slaps = ['nickiminaj', 'guccimane', 'treeyawl', 'getit', 'dr-no-bunnies', 'smackprince', 'mooja', 'ocrrrrr', 'sassyt', 'czr'].includes(state.selected);
-  const mic = state.selected === 'cantrap';
-  document.querySelector('[data-control="punch"]')?.setAttribute('aria-label', state.selected==='trinigold' ? 'Chain whip. Keyboard J.' : ['charles','ooousaber'].includes(state.selected) ? 'Downward swipe. Keyboard J.' : ['quickfast','bigmumble'].includes(state.selected) ? 'Headbutt. Keyboard J.' : state.selected==='redrolls' ? 'Bottle strike. Keyboard J.' : mic ? 'Microphone strike. Keyboard J.' : slaps ? 'Open-hand slap. Keyboard J.' : 'Punch. Keyboard J.');
-  document.querySelector('[data-control="punch"] .control-label').textContent = state.selected==='trinigold' ? 'CHAIN' : ['charles','ooousaber'].includes(state.selected) ? 'SWIPE' : ['quickfast','bigmumble'].includes(state.selected) ? 'HEADBUTT' : state.selected==='redrolls' ? 'BOTTLE' : mic ? 'MIC HIT' : slaps ? 'SLAP' : 'PUNCH';
+  document.querySelector('[data-control="punch"]')?.setAttribute('aria-label', 'Punch. Keyboard J.');
+  document.querySelector('[data-control="punch"] .control-label').textContent = 'PUNCH';
   setPhase('countdown');
   $('phaseText').textContent = 'Get ready';
   updateHUD();
@@ -1151,7 +1149,7 @@ function updateHUD() {
   analogStick?.setAttribute('aria-disabled', String(ending || grabbed || state.phase !== 'playing'));
   $('specialButton').disabled = controlled.meter < 100 || specialActive || ending || grabbed || state.phase !== 'playing';
   $('specialButton').classList.toggle('ready', controlled.meter >= 100 && !specialActive);
-  $('specialButton').setAttribute('aria-label', specialActive ? `${META[controlled.type].special} is active. Cannot be interrupted.` : controlled.meter >= 100 ? `Use ${META[controlled.type].special}` : `Special charging: ${Math.floor(controlled.meter)} percent. Land hits to charge.`);
+  $('specialButton').setAttribute('aria-label', specialActive ? 'Special is active. Cannot be interrupted.' : controlled.meter >= 100 ? 'Use your special' : `Special charging: ${Math.floor(controlled.meter)} percent. Land hits to charge.`);
   if (state.game.roundEnding && state.phase === 'playing') $('phaseText').textContent = state.game.over ? 'Round complete' : 'Finishing special…';
   canvas.dataset.playerProtected = String(specialActive);
   canvas.dataset.opponentProtected = String(state.game.isPresenting(p2));
@@ -1284,7 +1282,7 @@ function processEvents() {
     }
     if (event.type === 'meterReady' && (event.fighter === 'p' + (ownIndex() + 1) || state.mode === 'local')) {
       const i = event.fighter === 'p1' ? 0 : 1;
-      showToast(`${state.mode === 'local' ? `P${i + 1}: ` : ''}${META[state.game.fighters[i].type].special} ready!`, 2.2);
+      showToast(`${state.mode === 'local' ? `P${i + 1}: ` : ''}Special ready!`, 2.2);
       sound.tone(440, 880, .25, .04, 'triangle');
     }
     if (event.type === 'special') {
