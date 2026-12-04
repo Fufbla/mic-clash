@@ -1,3 +1,4 @@
+import {TAG_KIND,tagPairsFor,startTag,updateTag,endTag,selectTagPartner} from './tag-specials.js';
 import {UPPERCUT, clearCombo, resolveCombo} from './uppercuts.js';
 import {NICKI,createNicki,updateNicki,endNicki} from './nicki-minaj.js?v=nicki-redrawn-2';
 import {GUCCI,createGucci,updateGucci,endGucci} from './gucci-squad-ground.js?v=1';
@@ -140,13 +141,13 @@ export class CombatGame {
     this.events = [];
     this.aiEnabled = !this.localMultiplayer;
     this.seed = 0x12f34ab;
-    this.ai = { think: .45, blockFor: 0, retreatFor: 0 };
+    this.ai = { saveForTag:false, think: .45, blockFor: 0, retreatFor: 0 };
     return this;
   }
 
   makeFighter(id, type, x, facing) {
     return { id, type, x, y: 0, vx: 0, vy: 0, facing, hp: ROUND_HEALTH, maxHp: ROUND_HEALTH,
-      meter: 0, state: 'idle', stateTime: 0, grounded: true, jumps: 0, invuln: 0,
+      meter: 0, tagPartner:tagPairsFor(type)[0]?.fighters.find(t=>t!==type), tagActive:null, tagHeldBy:null, state: 'idle', stateTime: 0, grounded: true, jumps: 0, invuln: 0,
       actionRemaining: 0, attack: null, attackProgress: 0, inCar: false,
       comboStep: 0, comboRemaining: 0, attackQueue: [], attackHeld: "",
       specialCooldown: 0, landedHits: 0, damageDealt: 0,
@@ -166,7 +167,7 @@ export class CombatGame {
 
   drainEvents() { return this.events.splice(0); }
   setState(f, state) { if (f.state !== state) { f.state = state; f.stateTime = 0; } }
-  canAct(f) { return !this.over && !this.roundEnding && f.hp > 0 && !f.inCar && !f.grabbedBy && !f.beltHeldBy && f.actionRemaining <= 0; }
+  canAct(f) { return !f.tagActive && !f.tagHeldBy && !this.over && !this.roundEnding && f.hp > 0 && !f.inCar && !f.grabbedBy && !f.beltHeldBy && f.actionRemaining <= 0; }
 
   isPresenting(f) {
     if (this.over) return false;
@@ -222,6 +223,9 @@ export class CombatGame {
     return false;
   }
 
+  useTag(f){return startTag(this,f);}
+  selectTagPartner(f,partner){return selectTagPartner(this,f,partner);}
+
   useSpecial(f) {
     if (!this.canAct(f) || this.isPresenting(f) || f.meter < 100 || f.specialCooldown > 0 || f.backupActive || f.vocalActive || f.yellActive || f.wingActive || f.munchActive || f.horseActive || f.crewActive || f.cowActive || f.elevatorActive || f.maskedCrewActive || f.nailActive) return false;
     const target = this.fighters.find(other => other !== f);
@@ -232,7 +236,7 @@ export class CombatGame {
     if (f.type === 'babybigfists' && (Math.abs(target.x - f.x) > GIANT_FISTS.range
       || (target.x - f.x) * f.facing < 0 || Math.abs(target.y - f.y) > 112)) return false;
     clearCombo(f);
-    f.meter = 0;
+    f.meter -= 100;if(f.id==='p2')this.ai.saveForTag=true;
     f.attack = null;
     f.attackProgress = 0;
     f.state = 'special'; f.stateTime = 0;
@@ -527,6 +531,7 @@ export class CombatGame {
       ? clamp(input.moveX, -1, 1)
       : (input.right ? 1 : 0) - (input.left ? 1 : 0);
     f.stateTime += dt;
+    if(f.tagActive||f.tagHeldBy){f.vx=f.vy=0;f.attack=null;f.attackQueue=[];return;}
     const requestedAttack = input.punchPressed ? 'punch' : input.kickPressed ? 'kick' : '';
     const attackEdge = requestedAttack && requestedAttack !== f.attackHeld;
     f.attackHeld = requestedAttack;
@@ -595,7 +600,9 @@ export class CombatGame {
     }
     if (this.canAct(f)) {
       if (Math.abs(opponent.x - f.x) > 2) f.facing = opponent.x > f.x ? 1 : -1;
-      if (input.specialPressed) this.useSpecial(f);
+      if(input.tagPartnerToggle&&f.type==='diddy')this.selectTagPartner(f,f.tagPartner==='damedash'?'joosie':'damedash');
+      if(input.tagPartner)this.selectTagPartner(f,input.tagPartner);
+      if(input.tagPressed)this.useTag(f);else if (input.specialPressed) this.useSpecial(f);
       if (this.canAct(f) && input.jumpPressed) this.jump(f);
       if (this.canAct(f) && input.block) clearCombo(f);
       if (this.canAct(f) && f.attackQueue.length) this.startAttack(f, f.attackQueue.shift().kind);
@@ -635,7 +642,7 @@ export class CombatGame {
   }
 
   hit(attacker, target, damage, kind, knock, stun, sourceX, meterGain) {
-    if (this.over || this.roundEnding || target.hp <= 0 || (target.invuln > 0 && kind !== 'belt') || target.inCar || this.isPresenting(target)) return false;
+    if (target.tagActive || target.tagHeldBy && kind!==TAG_KIND || attacker.tagActive && kind!==TAG_KIND || this.over || this.roundEnding || target.hp <= 0 || (target.invuln > 0 && kind !== 'belt') || target.inCar || this.isPresenting(target)) return false;
     const direction = sourceX < target.x ? 1 : -1;
     const basic = kind === 'punch' || kind === 'kick' || kind === 'uppercut';
     // A guarded contact consumes the attack once, gives no chip or meter, and
@@ -665,9 +672,10 @@ export class CombatGame {
       // This is the ONLY meter-gain path. Specials, blocks, misses and time give none.
       if (basic) {
         const oldMeter = attacker.meter;
-        attacker.meter = Math.min(100, attacker.meter + (meterGain ?? ATTACKS[kind].meter));
+        attacker.meter = Math.min(200, attacker.meter + (meterGain ?? ATTACKS[kind].meter));
         attacker.landedHits++;
-        if (oldMeter < 100 && attacker.meter === 100) this.events.push({ type: 'meterReady', fighter: attacker.id });
+        if (oldMeter < 100 && attacker.meter >= 100) this.events.push({ type: 'meterReady', fighter: attacker.id });
+        if(oldMeter<200&&attacker.meter>=200)this.events.push({type:'tagReady',fighter:attacker.id});
       }
     }
     this.events.push({ type: 'hit', x: target.x, y: target.y + 105, attacker: attacker.id,
@@ -688,6 +696,7 @@ export class CombatGame {
       s.age += dt; s.ttl -= dt;
       const owner = this.fighters.find(f => f.id === s.owner);
       const target = this.fighters.find(f => f.id !== s.owner);
+      if(s.kind===TAG_KIND){updateTag(this,s,owner,target);if(s.active&&s.ttl>1e-9)alive.push(s);continue;}
       if(s.kind===NICKI.kind){updateNicki(this,s,owner,target);if(s.active&&s.ttl>1e-9)alive.push(s);continue;}
       if(s.kind===GUCCI.kind){updateGucci(this,s,owner,target);if(s.active&&s.ttl>1e-9)alive.push(s);continue;}
       if(s.kind===OIL||s.kind===DIDDY.kind){updateDiddy(this,s,owner,target,dt);if(s.active&&s.ttl>1e-9)alive.push(s);continue;}
@@ -1688,6 +1697,7 @@ export class CombatGame {
   }
 
   separateFighters() {
+    if(this.fighters.some(f=>f.tagActive||f.tagHeldBy))return;
     // These moves run past the opponent; body separation must not cancel the pass.
     if (this.specials.some(s => s.active && (s.kind === 'quickRush' || s.kind === 'chase'))) return;
     const [a, b] = this.fighters;
@@ -1718,7 +1728,8 @@ export class CombatGame {
         const roll = this.random();
         const specialRange = ai.type === 'nickiminaj' ? NICKI.range : ai.type === 'guccimane' ? GUCCI.range : ai.type === 'diddy' ? DIDDY.range : ai.type === 'damedash' ? DAME.range : ai.type === 'miketyson' ? TYSON.range : ai.type === 'justginger' ? GINGER.range : ai.type === 'joosie' ? JOOSIE.range : ai.type === 'breezy' ? BREEZY.range : ai.type === 'queenbee' ? QUEENBEE.range : ai.type === 'yungsnow' ? SNOW.range : ai.type === 'boat' ? BOAT.range : ai.type === 'trinigold' ? TRINI.range : ai.type === 'treeyawl' ? TREE.range : ai.type === 'ooousaber' ? SABER.range : ai.type === 'fuedfam' ? FUED.range : ai.type === 'charles' ? CHARLES.range : NEON_FIGHTERS[ai.type] ? NEON_FIGHTERS[ai.type].range : ASCENSION_FIGHTERS[ai.type] ? 1200 : GAUNTLET_FIGHTERS[ai.type] ? 1200 : RUSH_FIGHTERS[ai.type] ? 1200 : EXECUTIVE_FIGHTERS[ai.type] ? 1200 : ai.type === 'ocrrrrr' ? NAIL_PIERCE.range : ai.type === 'demon' ? 1200 : ai.type === 'cranes' ? 1200 : ai.type === 'mooja' ? COW_MODE.range : ai.type === 'babybigfists' ? GIANT_FISTS.range : ai.type === 'smackprince' ? SMACK_UPGRADE.range : ai.type === 'dr-no-bunnies' ? BELT.range : ai.type === 'icespice' ? MUNCH.range : ai.type === 'hehaw' ? 1200 : ai.type === 'cantrap' ? 1200 : ai.type === 'karate' ? 230 : ai.type === 'getit' ? 730 : ai.type === 'loudbull' ? 610 : ai.type === 'fatboi' ? 750 : 850;
         const catchable = ai.type !== 'icespice' || (p.grounded && p.y <= 4 && !this.isPresenting(p));
-        if (ai.meter >= 100 && distance < specialRange && catchable && roll > .12) input.specialPressed = true;
+        if(ai.meter>=200 && !this.isPresenting(p) && roll>.12)input.tagPressed=true;
+        else if (!this.ai.saveForTag && ai.meter >= 100 && distance < specialRange && catchable && roll > .12) input.specialPressed = true;
         else if (p.attack && distance < 225 && roll < .35) {
           this.ai.blockFor = .25 + this.random() * .3; input.block = true;
         } else if ((roll < .10 || ((ai.type === 'karate' || ai.type === 'snitchy') && ai.jumps === 1 && !ai.grounded && roll < .3)) && distance < 300) input.jumpPressed = true;
@@ -1740,7 +1751,8 @@ export class CombatGame {
     this.over = true; this.winner = winner;
     for (const s of this.specials) {
       const owner = this.fighters.find(f => f.id === s.owner);
-      if(s.kind===NICKI.kind)endNicki(this,owner,s);
+      if(s.kind===TAG_KIND)endTag(this,s);
+      else if(s.kind===NICKI.kind)endNicki(this,owner,s);
       else if(s.kind===GUCCI.kind)endGucci(this,owner,s);
       else if(s.kind===DIDDY.kind)endOilBarrage(this,owner,s);
       else if(s.kind===DAME.kind)endAchoo(this,owner,s);

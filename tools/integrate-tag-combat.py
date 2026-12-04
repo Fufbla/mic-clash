@@ -1,0 +1,17 @@
+from pathlib import Path
+p=Path('dist/combat.js');s=p.read_text();s="import {TAG_KIND,tagPairsFor,startTag,updateTag,endTag,selectTagPartner} from './tag-specials.js';\n"+s
+s=s.replace('meter: 0, state:',"meter: 0, tagPartner:tagPairsFor(type)[0]?.fighters.find(t=>t!==type), tagActive:null, tagHeldBy:null, state:")
+s=s.replace('this.ai = { think:', 'this.ai = { saveForTag:false, think:')
+s=s.replace('canAct(f) { return ', 'canAct(f) { return !f.tagActive && !f.tagHeldBy && ')
+s=s.replace('  useSpecial(f) {', '  useTag(f){return startTag(this,f);}\n  selectTagPartner(f,partner){return selectTagPartner(this,f,partner);}\n\n  useSpecial(f) {')
+s=s.replace('f.meter = 0;',"f.meter -= 100;if(f.id==='p2')this.ai.saveForTag=true;")
+s=s.replace('    f.stateTime += dt;',"    f.stateTime += dt;\n    if(f.tagActive||f.tagHeldBy){f.vx=f.vy=0;f.attack=null;f.attackQueue=[];return;}")
+s=s.replace('      if (input.specialPressed) this.useSpecial(f);',"      if(input.tagPartnerToggle&&f.type==='diddy')this.selectTagPartner(f,f.tagPartner==='damedash'?'joosie':'damedash');\n      if(input.tagPartner)this.selectTagPartner(f,input.tagPartner);\n      if(input.tagPressed)this.useTag(f);else if (input.specialPressed) this.useSpecial(f);")
+s=s.replace('    if (this.over || this.roundEnding || target.hp <= 0',"    if (target.tagActive || target.tagHeldBy && kind!==TAG_KIND || attacker.tagActive && kind!==TAG_KIND || this.over || this.roundEnding || target.hp <= 0")
+s=s.replace('Math.min(100, attacker.meter +','Math.min(200, attacker.meter +').replace('oldMeter < 100 && attacker.meter === 100','oldMeter < 100 && attacker.meter >= 100')
+s=s.replace("this.events.push({ type: 'meterReady', fighter: attacker.id });","this.events.push({ type: 'meterReady', fighter: attacker.id });\n        if(oldMeter<200&&attacker.meter>=200)this.events.push({type:'tagReady',fighter:attacker.id});")
+s=s.replace('      if(s.kind===NICKI.kind){updateNicki',"      if(s.kind===TAG_KIND){updateTag(this,s,owner,target);if(s.active&&s.ttl>1e-9)alive.push(s);continue;}\n      if(s.kind===NICKI.kind){updateNicki")
+s=s.replace('  separateFighters() {', '  separateFighters() {\n    if(this.fighters.some(f=>f.tagActive||f.tagHeldBy))return;')
+s=s.replace('        if (ai.meter >= 100 &&',"        if(ai.meter>=200 && !this.isPresenting(p) && roll>.12)input.tagPressed=true;\n        else if (!this.ai.saveForTag && ai.meter >= 100 &&")
+s=s.replace('      if(s.kind===NICKI.kind)endNicki', '      if(s.kind===TAG_KIND)endTag(this,s);\n      else if(s.kind===NICKI.kind)endNicki')
+p.write_text(s)
