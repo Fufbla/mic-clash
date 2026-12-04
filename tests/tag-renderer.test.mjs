@@ -1,6 +1,22 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync,existsSync} from 'node:fs';
 import {TagPresentation} from '../dist/tag-renderer.js';import {TAG_PAIRS} from '../dist/tag-specials.js';import {CombatGame} from '../dist/combat.js';
 const atlas=JSON.parse(readFileSync(new URL('../dist/assets/atlas.json',import.meta.url))),tags=JSON.parse(readFileSync(new URL('../dist/assets/tags/atlas.json',import.meta.url)));
+test('tag image cache stays bounded, refreshes recent use, and reloads evicted sheets',async()=>{
+ const oldImage=globalThis.Image;let decodes=0;
+ globalThis.Image=class{async decode(){decodes++;}};
+ try{
+  const renderer=new TagPresentation({ctx:{},frame:()=>{}});renderer.manifest=tags;
+  const ids=TAG_PAIRS.slice(0,8).map(p=>p.id);
+  for(const id of ids.slice(0,6))await renderer.load(id);
+  await renderer.load(ids[0]);await renderer.load(ids[6]);
+  assert.equal(renderer.images.size,6);assert.ok(renderer.images.has(ids[0]));assert.ok(!renderer.images.has(ids[1]));
+  await renderer.load(ids[1]);assert.equal(decodes,8);assert.ok(renderer.images.has(ids[1]));assert.equal(renderer.pending.size,0);
+  globalThis.Image=class{async decode(){throw Error('decode failure');}};
+  await assert.rejects(renderer.load(ids[7]),/decode failure/);assert.equal(renderer.pending.size,0);
+  globalThis.Image=class{async decode(){decodes++;}};
+  await renderer.load(ids[7]);assert.equal(renderer.images.size,6);assert.ok(renderer.images.has(ids[7]));
+ }finally{globalThis.Image=oldImage;}
+});
 for(const pair of TAG_PAIRS)test(pair.id+' references existing art at every frame in both directions',()=>{
  let depth=0;const ctx=new Proxy({save(){depth++;},restore(){depth--;}},{get:(o,k)=>o[k]??(()=>{})});
  const frame=(key,i)=>{const f=atlas[key]?.frames[i];assert.ok(f,`${pair.id}: missing ${key}:${i}`);return{...f,image:{}};};

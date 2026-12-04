@@ -2,7 +2,19 @@ import {TAG_PAIRS,tagLayout,smooth} from './tag-specials.js';
 const clamp=n=>Math.max(0,Math.min(1,n));
 export class TagPresentation {
  constructor({ctx,frame,drawActor,ground=548}){Object.assign(this,{ctx,frame,drawActor,ground});this.images=new Map();this.pending=new Map();}
- async load(id){if(this.images.has(id))return;if(this.pending.has(id))return this.pending.get(id);const job=(async()=>{this.manifest??=await fetch('./assets/tags/atlas.json').then(r=>{if(!r.ok)throw Error('Tag catalog unavailable');return r.json();});const e=this.manifest[id],image=new Image();image.src=e.src;await image.decode();this.images.set(id,{...e,image});})();this.pending.set(id,job);try{await job;}catch(e){this.pending.delete(id);throw e;}}
+ async load(id){
+  if(this.images.has(id)){const cached=this.images.get(id);this.images.delete(id);this.images.set(id,cached);return;}
+  if(this.pending.has(id))return this.pending.get(id);
+  const job=(async()=>{
+   this.manifest??=await fetch('./assets/tags/atlas.json').then(r=>{if(!r.ok)throw Error('Tag catalog unavailable');return r.json();});
+   const e=this.manifest[id];if(!e)throw Error('Unknown tag artwork: '+id);
+   const image=new Image();image.src=e.src;await image.decode();this.images.set(id,{...e,image});
+   // A match can need three partnerships (including Diddy's two). Keep six
+   // recently used sheets instead of retaining all 25 decoded RGBA images.
+   while(this.images.size>6)this.images.delete(this.images.keys().next().value);
+  })();
+  this.pending.set(id,job);try{await job;}finally{this.pending.delete(id);}
+ }
  warm(...types){return Promise.all(TAG_PAIRS.filter(p=>p.fighters.some(t=>types.includes(t))).map(p=>this.load(p.id)));}
  ready(type,partner){return TAG_PAIRS.some(p=>p.fighters.includes(type)&&p.fighters.includes(partner)&&this.images.has(p.id));}
  draw(s,game){const e=this.images.get(s.pairId);if(!e)return false;const pair=TAG_PAIRS.find(p=>p.id===s.pairId),c=this.ctx,t=s.age,d=s.facing,G=this.ground,x=Math.max(420,Math.min(860,s.focusX)),A=tagLayout(s,pair.fighters[0]),B=tagLayout(s,pair.fighters[1]);

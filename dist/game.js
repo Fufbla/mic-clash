@@ -417,14 +417,14 @@ class Sound {
     const o = c.createOscillator(), g = c.createGain();
     o.type = type; o.frequency.setValueAtTime(freq, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, end), t + duration);
     g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(.0001, t + duration);
-    o.connect(g).connect(c.destination); o.start(t); o.stop(t + duration + .02);
+    o.connect(g).connect(c.destination); if(this.recordDestination)g.connect(this.recordDestination); o.start(t); o.stop(t + duration + .02);
   }
   noise(duration = .07, gain = .035) {
     if (!state.audio || !this.context) return;
     const c = this.context, n = Math.floor(c.sampleRate * duration), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
     for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
     const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = gain;
-    s.connect(g).connect(c.destination); s.start();
+    s.connect(g).connect(c.destination); if(this.recordDestination)g.connect(this.recordDestination); s.start();
   }
   hit(heavy, blocked) { this.noise(blocked ? .035 : .08, blocked ? .02 : .055); this.tone(heavy ? 100 : 155, 38, .14, .07, 'triangle'); }
   slap(blocked) { this.noise(blocked ? .025 : .055, blocked ? .025 : .075); this.tone(410, 130, .06, .035, 'triangle'); }
@@ -2546,14 +2546,25 @@ if(tagPreview){
  async function recordOne(){
   const pair=await previewStart();if(!canvas.captureStream||typeof MediaRecorder==='undefined')throw Error('This browser does not support video export. Use Play to review the animation.');
   const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));if(!mime)throw Error('WebM recording is unavailable in this browser.');
-  const stream=canvas.captureStream(30),recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:3000000}),chunks=[];
-  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};const done=new Promise((resolve,reject)=>{recorder.onstop=resolve;recorder.onerror=reject;});
-  recorder.start();state.game.useTag(state.game.fighters[0]);
-  while(state.game.specials.some(s=>s.kind===TAG_KIND))await waitFrame();
-  for(let i=0;i<12;i++)await waitFrame();recorder.stop();await done;stream.getTracks().forEach(t=>t.stop());
+  const stream=canvas.captureStream(30),chunks=[],startedAt=performance.now();let recorder;
+  try{
+   if(state.audio&&sound.context){sound.recordDestination=sound.context.createMediaStreamDestination();for(const track of sound.recordDestination.stream.getAudioTracks())stream.addTrack(track);}
+   recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:3000000});
+   recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};const done=new Promise(resolve=>{recorder.onstop=resolve;});let recordingError;
+   recorder.onerror=e=>{recordingError=e.error||Error('Recording failed');};
+   recorder.start();state.game.useTag(state.game.fighters[0]);
+   while(state.game.specials.some(s=>s.kind===TAG_KIND)){
+    if(recordingError)throw recordingError;
+    if(performance.now()-startedAt>30000)throw Error('Recording timed out. Resume the fight and keep the preview visible.');
+    await waitFrame();
+   }
+   for(let i=0;i<12;i++)await waitFrame();recorder.stop();await done;if(recordingError)throw recordingError;
+  }finally{if(recorder&&recorder.state!=='inactive')recorder.stop();stream.getTracks().forEach(t=>t.stop());sound.recordDestination=null;}
   const blob=new Blob(chunks,{type:mime});if(blob.size<1000)throw Error('Video was empty; keep the preview visible while recording.');
   const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=pair.id+'-'+initiator.value+'.webm';link.textContent=pair.number+'. '+pair.name+' video';$('previewDownloads').append(link);
-  return {pairId:pair.id,initiator:initiator.value,bytes:blob.size,url:link.href};
+  const elapsedSeconds=(performance.now()-startedAt)/1000;
+  link.dataset.elapsedSeconds=elapsedSeconds.toFixed(3);link.dataset.simulationSeconds=String(pair.duration);
+  return {pairId:pair.id,initiator:initiator.value,bytes:blob.size,url:link.href,elapsedSeconds,simulationSeconds:pair.duration};
  }
  async function record(all){if(recording)return;recording=true;$('previewProgress').hidden=false;$('previewProgress').value=0;window.tagPreviewRecordings=[];
   try{for(const p of(all?TAG_PAIRS:[TAG_PAIRS.find(p=>p.id===select.value)])){select.value=p.id;updateChoices();$('previewStatus').textContent='Rendering '+p.name+'…';const result=await recordOne();window.tagPreviewRecordings.push(result);$('previewProgress').value=window.tagPreviewRecordings.length;}$('previewStatus').textContent=window.tagPreviewRecordings.length+' animations rendered. Download links are below.';}catch(e){report(e);}finally{recording=false;}

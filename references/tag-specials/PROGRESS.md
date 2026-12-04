@@ -1,17 +1,42 @@
 # Level 2 tag specials — development checkpoint
 
-Base: 645967ee218a576d0cff266cf53c3734e35a04ed. Branch: dev/level2-tag-specials.
-Do not merge or deploy without Chris’s approval. No completed tag previews yet.
+Updated December 3, 2026 (America/New_York). Branch: dev/level2-tag-specials.
+Base main: 645967ee218a576d0cff266cf53c3734e35a04ed.
+DO NOT merge or deploy without Chris's approval. This is an incomplete review build.
 
-## Verified
-- Current roster has 49 fighters; catalog maps all 25 official bidirectional partnerships. Diddy alone has two.
-- Inspected original atlas entries, transformations, helpers, vehicles, props, and Diddy’s separately loaded sprites.
-- Full L1 damage audited by running every existing special against a stationary target and recording its hit calls; totals are in catalog.json. This measures full connected damage, not guaranteed damage in normal play.
-- Existing combat has 100 meter cap, L1 wipes all meter, and host-authoritative online snapshots.
+## Saved implementation
 
-## Required work remaining
-- Implement and test 200 meter, 100-cost L1, 200-cost TAG, partner selection, CPU, mobile, controller and online input.
-- Author and inspect new partner-specific poses using current original sprites as direct references. No approved tag assets exist in this branch yet.
-- Implement 25 distinct cooperative timelines with original props and helpers.
-- Create playable preview and 25 rendered animations; test both initiators, gameplay regression, network serialization and mobile performance.
-- Present completed previews and honest test results for approval.
+- 49 fighters, 25 bidirectional partnerships; Diddy alone has two eligible partners.
+- Original full connected L1 damage audit is in catalog.json. TAG damage uses 1.5 times the initiator's audited total, including fractional totals.
+- 200-point meter; L1 consumes 100; TAG consumes 200. TAG locks, cleanup, CPU decisions, keyboard, touch and controller input, discreet in-match partner choice, and online snapshot/input support are implemented.
+- All 25 generated transparent sprite sheets and 400 extracted poses are in dist/assets/tags. Provenance is in art-provenance.json. None has user approval. Preserve these files; do not regenerate indiscriminately.
+- tag-renderer.js uses those sheets and existing props/helpers. All 25 cases exist, but cooperative choreography and identity fidelity still require visual review and likely refinement. Do not describe them as professionally finished.
+- Opt-in playable preview: append ?tagPreview=1 to the development build's root. It offers all partnerships, either initiator, mirroring, unlimited charge, single recording and batch recording. Normal selection does not expose this panel.
+- Recording captures tag tone/noise effects when game audio is enabled, reports actual elapsed versus simulation duration, and releases media tracks after errors. It does not capture every legacy voice/music source.
+- Decoded tag sheets are limited to six recently used images; failed loads can retry.
+
+## Verification
+
+- Latest full Node test results: tests.txt (638 passing, including cache lifecycle regression).
+- Coverage includes all 49 L1 damage baselines, both initiators of all 25 pairs, exact damage at multiple simulation frame rates, meter requirements, locks, cleanup, network serialization, controller input, and existing gameplay tests.
+- Renderer tests check frame/prop existence and balanced draw state. They are not visual approval or pixel-quality tests.
+- Host/guest serialization tests are not a real two-device online playtest.
+- No physical-controller or real mobile performance certification has been completed.
+
+## Recording and visual-review recovery
+
+The executor and browser session reset between work sessions. The prior saved GitHub checkpoint was restored without regenerating art. Earlier temporary video captures and comparison sheets were not persisted to the branch and are unavailable in this checkout. Do not claim all 25 videos were delivered.
+
+The old local browser preview could not be acquired in the current session: the browser security policy denied access. Do not work around that denial with alternate browser-control APIs. A future permitted preview session is needed for rendered verification. No publication was attempted.
+
+Previous partial capture observations (not a current reproducible benchmark): the 4.4-second simulation took roughly 6–10 seconds during browser recording. Investigate recording overhead and gameplay frame timing separately. Do not retime exports to conceal slow gameplay.
+
+## Remaining work
+
+1. Visually compare all 49 original identities with every new pose; check faces, clothing, accessories, transparency, scale, ground alignment and facing.
+2. Refine distinct actor choreography and target reactions for each pair. Current renderer shares pose timing; several actions need stronger physical interaction (especially grab/toss and coupe exit).
+3. Render and persist all 25 individual animations; inspect complete sequences and both initiators/mirror directions. Deliver a playable review and downloadable animations.
+4. Perform actual online host/join, local two-controller and mobile performance checks. Check asset loading on the guest before the first TAG.
+5. Present previews and accurate testing limits to Chris; wait for explicit approval before any live change.
+
+One-off tools/integrate-tag-combat.py and integrate-tag-ui.py are recovery patch scripts, not idempotent build steps. Do not rerun against this integrated checkout.
