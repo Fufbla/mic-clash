@@ -22,3 +22,10 @@ test('unavailable artwork blocks TAG without spending meter and permits regular 
  assert.equal(g.useTag(a),false);assert.equal(a.meter,200);assert.equal(g.specials.length,0);assert.ok(g.useSpecial(a));assert.equal(a.meter,100);
  const h=new CombatGame('owl','coupe',{localMultiplayer:true});h.fighters[0].meter=200;h.tagArtworkReady=()=>true;assert.ok(h.useTag(h.fighters[0]));
 });
+for(const p of TAG_PAIRS)for(const type of p.fighters)test(`${type} single Special selects level by charge with ${p.id}`,()=>{
+ for(const meter of [99,100,199,200]){const g=new CombatGame(type,'owl',{localMultiplayer:true}),a=g.fighters[0];a.meter=meter;a.x=400;g.fighters[1].x=450;g.selectTagPartner(a,p.fighters.find(t=>t!==type));
+ g.update(1/60,{specialPressed:true});
+ if(meter<100){assert.equal(a.meter,meter);assert.equal(g.specials.length,0);}else if(meter<200){assert.equal(a.meter,meter-100);assert.equal(a.tagActive,null);}else{assert.equal(a.meter,0);assert.equal(a.tagActive,p.id);}
+ }
+});
+test('single Special preserves both bars if tag artwork is unavailable',()=>{const g=new CombatGame('queenbee','owl',{localMultiplayer:true}),a=g.fighters[0];a.meter=200;g.tagArtworkReady=()=>false;g.update(1/60,{specialPressed:true});assert.equal(a.meter,200);assert.equal(g.specials.length,0);});

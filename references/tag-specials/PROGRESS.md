@@ -44,3 +44,9 @@ One-off tools/integrate-tag-combat.py and integrate-tag-ui.py are recovery patch
 ## Startup hotfix
 
 User reported a freeze after publication. Reproduced a persistent 'Get ready' with the clock at 90 on the live root page. The countdown was gated by tagLoading, with no deadline and no release on failure. The countdown now proceeds independently; the authoritative combat gate prevents TAG activation/spending until its artwork is ready (including CPU/controller paths). Tag fetch/decode now has a 15-second deadline and cleans up failed pending loads for retry. Versioned entry/import URLs invalidate stale modules. Added stalled-load countdown, decode timeout/retry, and no-art/no-meter-spend regressions. Full suite: 641 passing. Live verification follows deployment.
+
+## Artwork recovery and single Special control (December 4)
+
+Recovered three truncated WebP uploads (Royal Swarm, Chaos Cloud, Golden Cloud) from original PNGs with matching source hashes. All 25 WebPs now fully decode. Added SHA-256/RIFF-size regression checks and byte-verified upload procedure. No art regeneration. Versioned image URLs invalidate cached broken files. Browser diagnostic: tag-art-check.html checks every pair in both directions.
+
+At Chris's request, removed the extra TAG button and RT+Y gesture. Special (touch, L, or Y/triangle) uses Level 1 at 100–199 and Level 2 at 200. Authoritative combat selects the level for local, CPU and online inputs. At 200, unavailable tag art preserves both bars rather than silently firing L1. Diddy's discreet partner selector remains. Added input routing coverage for all 50 initiator/partnership combinations.

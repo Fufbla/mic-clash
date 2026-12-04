@@ -1,0 +1,202 @@
+{
+  "1017-blizzard": {
+    "bytes": 644528,
+    "sha256": "17a6a4820588377024b9bd04ba8660b1465dcf1ff5e6810b0e7959a85c98ed23",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "alien-cow-invasion": {
+    "bytes": 668362,
+    "sha256": "9d9ab734e9b5eedf41aa1ace93962470e14e2cc00ff8a4f45b3ee26fb5b1bf86",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "boss-blast": {
+    "bytes": 665070,
+    "sha256": "552eb97d42ce1cb1835585c1153be17bb8364005e3b01ada4d510644f24c82a2",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "chaos-cloud": {
+    "bytes": 866088,
+    "sha256": "cf28499a9cc3e8b95f78c50332542f7f5edfdf92cf4e0ccd18c39d5cf6be1dc7",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "clip-that": {
+    "bytes": 535254,
+    "sha256": "d271c5481d9332d3544ba2126fce1ac388a546073de20305384a668332e3c377",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "coupe-counterattack": {
+    "bytes": 645742,
+    "sha256": "ae7b6491da9656db497c1c8820a57f66c04986c86f85b53ed4c960ae5448dec1",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "cyber-speed": {
+    "bytes": 682700,
+    "sha256": "1492f0a4b5daf691bc5821cbbd4ba7bc9ee6b5f0eafd294a5060a5a73f204257",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "double-assist-splash": {
+    "bytes": 695506,
+    "sha256": "d2b50747fcdf4ebe25ef851cf76e7289b98f7142938bc381a5be9c4415400a65",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "dragon-boat-rush": {
+    "bytes": 609802,
+    "sha256": "455ab5b3c367a692a6e325fd6adffe171ed043ab6f6aa9fb71b747083d61d68c",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "elevator-tackle": {
+    "bytes": 654244,
+    "sha256": "8749340feb826825d48bed99a2a06f5e00de5d85530f83edbe7b09beff707bff",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "executive-giveaway": {
+    "bytes": 657494,
+    "sha256": "3103ec9da82d5bbbf2527a40c88107d07dd1486c0a27db48907890e81a1162ac",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "final-answer": {
+    "bytes": 535714,
+    "sha256": "9eca1da305b5a109ffdfab3d42485ebcc63bd8a3181dbe2857e25199e8738b7a",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "ghost-lowrider": {
+    "bytes": 648730,
+    "sha256": "16651dc3333c4aa7251c6d5a96d9492e8a7263ac0d00443bd8ea2f086815b45d",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "giant-alley-oop": {
+    "bytes": 557080,
+    "sha256": "fab5f32c91ab6ef5bf87b389cf116ac761a6f44ef24015ea825099b7620b4605",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "giant-crew-rush": {
+    "bytes": 587076,
+    "sha256": "19c3bd28c5c9303dc559f131e2a4868c763fe38c48bcbceb23676aadb3b82e40",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "golden-cloud": {
+    "bytes": 809602,
+    "sha256": "5d74af7ca4e3497f303f957419605ed546c1934a468b6119a88bbdc743c62119",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "owl-barbie-blitz": {
+    "bytes": 660082,
+    "sha256": "a48613261147f163067e406a227e3aebfaf1595a56d57a2c51ad47afd07ec74e",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "pretty-problem": {
+    "bytes": 710776,
+    "sha256": "f253c867c7be4072ac0af1ba9a8dc15c05337b821e2f8a547fda2e8cec898c8a",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "royal-swarm": {
+    "bytes": 834614,
+    "sha256": "ab86490728e7b136ac928377a8de3887a874334381a5b2a194c3329e767a8bb9",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "saber-royce": {
+    "bytes": 574000,
+    "sha256": "3915ff2c3f52d292774af82cfb03569177a8855f5ef168c615ec3e0782da7d63",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "slime-bot": {
+    "bytes": 764090,
+    "sha256": "0d481c0e4d7951210014141b554661476e1ce0799433887cb8359ff921a9769e",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "splash-cyclone": {
+    "bytes": 579380,
+    "sha256": "e2a0719e97ac1549e55fda2be4d1e7a377a46c8f52969cd412698b0d208acd1f",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "stallion-nail-storm": {
+    "bytes": 681340,
+    "sha256": "e793f18c6f6e01750c4403c02494ea321ad6b8b25d37cccbb6d43163101899be",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "tiger-chase": {
+    "bytes": 641624,
+    "sha256": "fb5ee96c4972d1787fa9331bbc70162130fdc19f9bc94e09ec052dd8067ebe16",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  },
+  "wild-smack": {
+    "bytes": 571628,
+    "sha256": "aba2662ab7e3d9ba8dfe74f35508f7fa16bdf4c0f6f00d8cad3c11b6ebdbd91e",
+    "decodedSize": [
+      1254,
+      1254
+    ]
+  }
+}

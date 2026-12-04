@@ -224,6 +224,7 @@ export class CombatGame {
   }
 
   useTag(f){return startTag(this,f);}
+  useChargedSpecial(f){return f.meter>=200?this.useTag(f):this.useSpecial(f);}
   selectTagPartner(f,partner){return selectTagPartner(this,f,partner);}
 
   useSpecial(f) {
@@ -602,7 +603,7 @@ export class CombatGame {
       if (Math.abs(opponent.x - f.x) > 2) f.facing = opponent.x > f.x ? 1 : -1;
       if(input.tagPartnerToggle&&f.type==='diddy')this.selectTagPartner(f,f.tagPartner==='damedash'?'joosie':'damedash');
       if(input.tagPartner)this.selectTagPartner(f,input.tagPartner);
-      if(input.tagPressed)this.useTag(f);else if (input.specialPressed) this.useSpecial(f);
+      if(input.tagPressed)this.useTag(f);else if (input.specialPressed) this.useChargedSpecial(f);
       if (this.canAct(f) && input.jumpPressed) this.jump(f);
       if (this.canAct(f) && input.block) clearCombo(f);
       if (this.canAct(f) && f.attackQueue.length) this.startAttack(f, f.attackQueue.shift().kind);

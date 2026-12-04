@@ -92,7 +92,7 @@ export class LocalControllers {
         slot.input = { moveX: sample.moveX, block: sample.buttons[4] || sample.buttons[5] || sample.buttons[6] || sample.buttons[7],
           punchPressed: sample.buttons[2], kickPressed: sample.buttons[1] };
         if (edge(0)) slot.jumpQueue = Math.min(2, slot.jumpQueue + 1);
-        if(edge(3)){if(sample.buttons[7])slot.tagBuffer=.65;else slot.specialBuffer=.65;}
+        if(edge(3))slot.specialBuffer=.65;
         if(edge(8))slot.partnerToggle=true;
       } else { slot.input = neutral(); slot.jumpQueue = 0; slot.specialBuffer = 0; slot.tagBuffer=0;slot.partnerToggle=false; }
     }

@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';import {TAG_PAIRS} from '../dist/tag-specials.js';
+const report=JSON.parse(readFileSync(new URL('../references/tag-specials/art-integrity.json',import.meta.url)));
+for(const pair of TAG_PAIRS)test(`${pair.id} has complete verified sprite bytes`,()=>{const b=readFileSync(new URL(`../dist/assets/tags/${pair.id}.webp`,import.meta.url));assert.equal(b.toString('ascii',0,4),'RIFF');assert.equal(b.readUInt32LE(4)+8,b.length);assert.equal(b.length,report[pair.id].bytes);assert.equal(createHash('sha256').update(b).digest('hex'),report[pair.id].sha256);});

@@ -1,5 +1,5 @@
 import {TAG_KIND,TAG_PAIRS,tagDamage} from './tag-specials.js';
-import {TagPresentation} from './tag-renderer.js?v=startup-fix-20261204';
+import {TagPresentation} from './tag-renderer.js?v=single-special-20261204';
 import {DefensePresentation} from './defense.js';
 const defensePresentation=new DefensePresentation();
 import {VictoryPresentation,victoryFrame,VICTORY_STAGE_SECONDS} from './victory.js';
@@ -28,7 +28,7 @@ import { ASCENSION_FIGHTERS, ASCENSION_KINDS, ascensionPose } from './ascension-
 import { createAscensionRenderer } from './ascension-renderer.js';
 import { GAUNTLET_FIGHTERS, GAUNTLET_KINDS, gauntletPose } from './gauntlet-fighters.js';
 import { createGauntletRenderer } from './gauntlet-renderer.js';
-import { LocalControllers } from './controllers.js?v=snow-20261124';
+import { LocalControllers } from './controllers.js?v=single-special-20261204';
 import { RUSH_FIGHTERS, RUSH_KINDS, rushPose } from './rush-fighters.js';
 import { createRushRenderer } from './rush-renderer.js';
 import { EXECUTIVE_FIGHTERS, EXECUTIVE_KINDS, executivePose } from './executive-fighters.js';
@@ -38,7 +38,7 @@ import { DEMON_CREW, demonPose } from './demon.js';
 import { ELEVATOR_DROP, cranesPose } from './cranes.js';
 import { COW_MODE, moojaPose } from './mooja.js';
 import { GIANT_FISTS, babyBigFistsPose, babyBigFistsSpeech } from './baby-big-fists.js';
-import { CombatGame } from './combat.js?v=startup-fix-20261204';
+import { CombatGame } from './combat.js?v=single-special-20261204';
 import { smackPrincePose, SMACK_UPGRADE } from './smack-prince.js';
 import { cantRapPose, cantRapSpeech } from './cant-rap.js';
 
@@ -375,7 +375,6 @@ function actionDown(action) {
   if (action === 'jump') jumpQueue = Math.min(2, jumpQueue + 1);
   if (action === 'punch') pressed.punchPressed = true;
   if (action === 'kick') pressed.kickPressed = true;
-  if(action==='tag'&&tagPresentation.ready(state.game.fighters[ownIndex()].type,state.game.fighters[ownIndex()].tagPartner))pressed.tagPressed=true;
   if(action==='partner')pressed.tagPartnerToggle=true;
   if (action === 'special') {
     if (presenting) showToast('Your special is still playing.', 1.5);
@@ -961,7 +960,7 @@ for (const type of ['fullscreenchange', 'webkitfullscreenchange']) document.addE
   syncViewport();
 });
 
-const KEYMAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'jump', KeyW: 'jump', Space: 'jump', KeyJ: 'punch', KeyK: 'kick', KeyT:'tag',KeyV:'partner',KeyL:'special', KeyB: 'block' };
+const KEYMAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'jump', KeyW: 'jump', Space: 'jump', KeyJ: 'punch', KeyK: 'kick', KeyV:'partner',KeyL:'special', KeyB: 'block' };
 window.addEventListener('keydown', event => {
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName)) return;
   const control = KEYMAP[event.code]; if (!control) return;
@@ -1144,7 +1143,7 @@ function updateHUD() {
     $(`p${i}Meter`).style.width = `${Math.min(100,f.meter/2)}%`;
     $(`p${i}HpText`).textContent = String(Math.ceil(hp));
     const active = state.game.isPresenting(f);
-    $(`p${i}MeterText`).textContent = active ? 'ACTIVE' : f.meter>=200?'TAG READY':f.meter>=100?'L1 READY':`${Math.floor(f.meter)}/200`;
+    $(`p${i}MeterText`).textContent = active ? 'ACTIVE' : f.meter>=200?'L2 READY':f.meter>=100?'L1 READY':`${Math.floor(f.meter)}/200`;
     $(`p${i}Meter`).classList.toggle('ready', f.meter >= 100 && !active);
   }
   $('roundClock').textContent = Math.max(0, Math.ceil(state.game.timeRemaining)).toString().padStart(2, '0');
@@ -1157,13 +1156,11 @@ function updateHUD() {
       || (specialActive && ['punch', 'kick', 'special'].includes(button.dataset.control));
   });
   analogStick?.setAttribute('aria-disabled', String(ending || grabbed || state.phase !== 'playing'));
-  $('specialButton').disabled = controlled.meter < 100 || specialActive || ending || grabbed || state.phase !== 'playing';
-  $('tagButton').disabled=controlled.meter<200||specialActive||ending||grabbed||state.phase!=='playing'||!tagPresentation.ready(controlled.type,controlled.tagPartner);
-  $('tagButton').classList.toggle('ready',!$('tagButton').disabled);
+  $('specialButton').disabled = (controlled.meter>=200&&!tagPresentation.ready(controlled.type,controlled.tagPartner)) || controlled.meter < 100 || specialActive || ending || grabbed || state.phase !== 'playing';
   $('partnerButton').hidden=controlled.type!=='diddy';
   $('partnerButton').textContent=controlled.tagPartner==='joosie'?'Partner: Jussie Smollet':'Partner: Dame Dash';
   $('specialButton').classList.toggle('ready', controlled.meter >= 100 && !specialActive);
-  $('specialButton').setAttribute('aria-label', specialActive ? 'Special is active. Cannot be interrupted.' : controlled.meter >= 100 ? 'Use your special' : `Special charging: ${Math.floor(controlled.meter)} percent. Land hits to charge.`);
+  $('specialButton').setAttribute('aria-label', specialActive ? 'Special is active. Cannot be interrupted.' : controlled.meter >= 200 ? 'Use Level 2 tag special. Costs 200 points.' : controlled.meter >= 100 ? 'Use Level 1 special. Costs 100 points.' : `Special charging: ${Math.floor(controlled.meter)} points. Land hits to charge.`);
   if (state.game.roundEnding && state.phase === 'playing') $('phaseText').textContent = state.game.over ? 'Round complete' : 'Finishing special…';
   canvas.dataset.playerProtected = String(specialActive);
   canvas.dataset.opponentProtected = String(state.game.isPresenting(p2));
@@ -2527,7 +2524,7 @@ window.micClashSnapshot = () => ({ phase: state.phase, selected: state.selected,
 // Opt-in development preview only. Normal character selection exposes no tag details.
 if(tagPreview){
  const panel=document.createElement('details');panel.className='tag-preview-panel';panel.open=true;
- panel.innerHTML='<summary>Tag Special Preview · development</summary><p>Unlimited charge · original combat simulation</p><label>Partnership <select id="previewPair"></select></label><label>Initiator <select id="previewInitiator"></select></label><p><button id="previewPlay">Play / reset</button><button id="previewTag">TAG</button><button id="previewMirror">Mirror</button><button id="previewPause">Pause</button><button id="previewRecord">Record this attack</button><button id="previewRecordAll">Render all 25 previews</button></p><p id="previewStatus" role="status">Choose a partnership, then Play.</p><progress id="previewProgress" max="25" value="0" hidden></progress><div id="previewDownloads"></div>';
+ panel.innerHTML='<summary>Tag Special Preview · development</summary><p>Unlimited charge · original combat simulation</p><label>Partnership <select id="previewPair"></select></label><label>Initiator <select id="previewInitiator"></select></label><p><button id="previewPlay">Play / reset</button><button id="previewTag">SPECIAL</button><button id="previewMirror">Mirror</button><button id="previewPause">Pause</button><button id="previewRecord">Record this attack</button><button id="previewRecordAll">Render all 25 previews</button></p><p id="previewStatus" role="status">Choose a partnership, then Play.</p><progress id="previewProgress" max="25" value="0" hidden></progress><div id="previewDownloads"></div>';
  document.body.append(panel);const select=$('previewPair'),initiator=$('previewInitiator');let mirror=false,recording=false;
  for(const p of TAG_PAIRS){const o=document.createElement('option');o.value=p.id;o.textContent=p.number+'. '+p.names.join(' + ')+' — '+p.name;select.append(o);}
  const updateChoices=()=>{const p=TAG_PAIRS.find(p=>p.id===select.value);initiator.replaceChildren(...p.fighters.map((t,i)=>{const o=document.createElement('option');o.value=t;o.textContent=p.names[i];return o;}));};select.onchange=updateChoices;updateChoices();
@@ -2540,7 +2537,7 @@ if(tagPreview){
  }
  const report=e=>$('previewStatus').textContent=e.message;
  $('previewPlay').onclick=()=>previewStart().catch(report);
- $('previewTag').onclick=()=>actionDown('tag');
+ $('previewTag').onclick=()=>actionDown('special');
  $('previewMirror').onclick=()=>{mirror=!mirror;previewStart().catch(report);};
  $('previewPause').onclick=()=>state.phase==='paused'?resumeFight():pause();
  const waitFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
