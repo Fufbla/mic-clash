@@ -36,11 +36,11 @@ export class LocalControllers {
   clearPlayer(player) {
     const slot = this.slots[player];
     if (!slot) return;
-    slot.jumpQueue = 0; slot.specialBuffer = 0; slot.input = neutral();
+    slot.jumpQueue = 0; slot.specialBuffer = 0; slot.tagBuffer=0;slot.partnerToggle=false; slot.input = neutral();
     slot.blocked = true; slot.navX = 0; slot.navY = 0; slot.repeatX = 0; slot.repeatY = 0;
   }
   suspend() { this.clearPlayer(0); this.clearPlayer(1); }
-  clearSpecial(player) { if (this.slots[player]) this.slots[player].specialBuffer = 0; }
+  clearSpecial(player) { if (this.slots[player]) {this.slots[player].specialBuffer=0;this.slots[player].tagBuffer=0;} }
   connected(player) { return Boolean(this.slots[player]?.connected); }
   bothConnected() { return this.connected(0) && this.connected(1); }
 
@@ -92,8 +92,9 @@ export class LocalControllers {
         slot.input = { moveX: sample.moveX, block: sample.buttons[4] || sample.buttons[5] || sample.buttons[6] || sample.buttons[7],
           punchPressed: sample.buttons[2], kickPressed: sample.buttons[1] };
         if (edge(0)) slot.jumpQueue = Math.min(2, slot.jumpQueue + 1);
-        if (edge(3)) slot.specialBuffer = .65;
-      } else { slot.input = neutral(); slot.jumpQueue = 0; slot.specialBuffer = 0; }
+        if(edge(3)){if(sample.buttons[7])slot.tagBuffer=.65;else slot.specialBuffer=.65;}
+        if(edge(8))slot.partnerToggle=true;
+      } else { slot.input = neutral(); slot.jumpQueue = 0; slot.specialBuffer = 0; slot.tagBuffer=0;slot.partnerToggle=false; }
     }
     this.previous = new Map([...samples].map(([key, sample]) => [key, sample.buttons]));
     return { menus, events };
@@ -102,9 +103,9 @@ export class LocalControllers {
   consume(player, dt) {
     const slot = this.slots[player];
     if (!slot?.connected || slot.blocked) return {};
-    const input = { ...slot.input, jumpPressed: slot.jumpQueue > 0, specialPressed: slot.specialBuffer > 0 };
+    const input = { ...slot.input, jumpPressed: slot.jumpQueue > 0, tagPressed:slot.tagBuffer>0, tagPartnerToggle:slot.partnerToggle===true, specialPressed: slot.specialBuffer > 0 };
     slot.jumpQueue = Math.max(0, slot.jumpQueue - 1);
-    slot.specialBuffer = Math.max(0, slot.specialBuffer - dt);
+    slot.specialBuffer = Math.max(0, slot.specialBuffer - dt);slot.tagBuffer=Math.max(0,slot.tagBuffer-dt);slot.partnerToggle=false;
     return input;
   }
 }

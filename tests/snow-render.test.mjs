@@ -10,7 +10,7 @@ for(const mode of ['solo','online'])for(const [width,height] of [[780,1688],[168
  const game=new CombatGame('yungsnow','owl',{localMultiplayer:true});game.fighters[0].meter=100;game.useSpecial(game.fighters[0]);
  const state={mode,phase:'playing',game,cameraWidth:1280,cameraX:640,shake:0,flash:0,labels:[]};let transform,blizzards=0;
  const ctx=new Proxy({setTransform(...v){transform=v;}},{get:(o,k)=>o[k]??(()=>{})});
- const sandbox={state,ctx,canvas:{width,height,dataset:{}},window:{devicePixelRatio:2},Math,SNOW,WORLD_W:1280,WORLD_H:720,GROUND:400,
+ const sandbox={TAG_KIND:'tagTeam',state,ctx,canvas:{width,height,dataset:{}},window:{devicePixelRatio:2},Math,SNOW,WORLD_W:1280,WORLD_H:720,GROUND:400,
  drawBlizzard(c,s,w,h){const ratio=mode==='online'?1.5:2;assert.deepEqual(transform,[ratio,0,0,ratio,0,0]);assert.equal(w,width/ratio);assert.equal(h,height/ratio);drawBlizzard(c,s,w,h);blizzards++;},
  $:()=>({style:{}})};
  for(const k of ['NICKI','BOAT','TRINI','TREE','CHARLES','SABER'])sandbox[k]={kind:k};

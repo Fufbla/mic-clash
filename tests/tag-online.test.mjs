@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {CombatGame,FIGHTERS} from '../dist/combat.js';import {TAG_PAIRS} from '../dist/tag-specials.js';import {makeSnapshot,applySnapshot,RemoteInput} from '../dist/online-recovery.js';
+for(const p of TAG_PAIRS)for(const type of p.fighters)test(`${p.id} ${type}: full host/guest timeline, damage and cleanup`,()=>{
+ const host=new CombatGame(type,'owl',{localMultiplayer:true}),guest=new CombatGame(type,'owl',{localMultiplayer:true});host.fighters[0].meter=200;host.selectTagPartner(host.fighters[0],p.fighters.find(x=>x!==type));host.useTag(host.fighters[0]);
+ for(let i=0;i<300;i++){host.update(1/60);if(i%3===0){assert.ok(applySnapshot(guest,JSON.parse(JSON.stringify(makeSnapshot(host))),FIGHTERS));assert.deepEqual(guest.specials,host.specials);assert.deepEqual(guest.fighters,host.fighters);}}
+ assert.ok(applySnapshot(guest,makeSnapshot(host),FIGHTERS));assert.equal(guest.specials.length,0);assert.equal(guest.fighters[0].tagActive,null);
+});
+test('remote tag and partner inputs survive short taps, clear on use, expire on silence',()=>{const r=new RemoteInput();r.receive({tagPressed:true,tagPartnerToggle:true});r.receive({});let i=r.consume(1/60);assert.equal(i.tagPressed,true);assert.equal(i.tagPartnerToggle,true);assert.equal(r.consume(1/60).tagPartnerToggle,false);r.clearSpecial();assert.equal(r.consume(1/60).tagPressed,false);r.receive({tagPressed:true});assert.equal(r.consume(.5).tagPressed,false);});

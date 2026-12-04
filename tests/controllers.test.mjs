@@ -40,8 +40,8 @@ test('Short presses between simulation steps survive and special buffering clear
 test('Both sticks, punch, kick and block remain separate on simultaneous input', () => {
   const { hub, set, poll } = setup();
   set([pad(1, [2], [1, 0]), pad(4, [1, 4], [-1, 0])]); poll();
-  assert.deepEqual(hub.consume(0, 1 / 60), { moveX: 1, punchPressed: true, kickPressed: false, block: false, jumpPressed: false, specialPressed: false });
-  assert.deepEqual(hub.consume(1, 1 / 60), { moveX: -1, punchPressed: false, kickPressed: true, block: true, jumpPressed: false, specialPressed: false });
+  assert.deepEqual(hub.consume(0, 1 / 60), { moveX: 1, punchPressed: true, kickPressed: false, block: false, jumpPressed: false, specialPressed: false,tagPressed:false,tagPartnerToggle:false });
+  assert.deepEqual(hub.consume(1, 1 / 60), { moveX: -1, punchPressed: false, kickPressed: true, block: true, jumpPressed: false, specialPressed: false,tagPressed:false,tagPartnerToggle:false });
 });
 test('Stick dead zone ignores drift and D-pad cancels opposite directions', () => {
   assert.equal(readStandardPad(pad(0, [], [.16, 0])).moveX, 0);
@@ -84,4 +84,8 @@ test('One-controller capacity cannot claim Player 2 and reset does not reuse a h
   hub.reset(); hub.poll(1 / 60); assert.equal(hub.connected(0), false);
   pads = [pad(0), pad(1)]; hub.poll(1 / 60); pads = [pad(0, [0]), pad(1, [0])]; hub.poll(1 / 60);
   assert.ok(hub.bothConnected());
+});
+test('RT + Y sends TAG only; partner selector is one-shot and cleared on suspend',()=>{
+ const{hub,set,poll}=setup();set([pad(1,[3,7]),pad(4,[3])]);poll();let a=hub.consume(0,1/60),b=hub.consume(1,1/60);assert.equal(a.tagPressed,true);assert.equal(a.specialPressed,false);assert.equal(b.tagPressed,false);assert.equal(b.specialPressed,true);hub.clearSpecial(0);assert.equal(hub.consume(0,1/60).tagPressed,false);
+ set([pad(1,[8]),pad(4)]);poll();assert.equal(hub.consume(0,1/60).tagPartnerToggle,true);assert.equal(hub.consume(0,1/60).tagPartnerToggle,false);hub.suspend();assert.deepEqual(hub.consume(0,1/60),{});
 });

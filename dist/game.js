@@ -1,3 +1,5 @@
+import {TAG_KIND,TAG_PAIRS,tagDamage} from './tag-specials.js';
+import {TagPresentation} from './tag-renderer.js';
 import {DefensePresentation} from './defense.js';
 const defensePresentation=new DefensePresentation();
 import {VictoryPresentation,victoryFrame,VICTORY_STAGE_SECONDS} from './victory.js';
@@ -144,6 +146,8 @@ for (const [id, name] of Object.entries(FIGHTER_DISPLAY_NAMES)) {
 const ROSTER = Object.keys(META);
 const canvas = $('arena');
 const ctx = canvas.getContext('2d');
+const tagPresentation=new TagPresentation({ctx,frame,drawActor:f=>drawFighter(f)});
+const tagPreview=new URLSearchParams(location.search).has('tagPreview');
 const WORLD_W = 1280, WORLD_H = 720, GROUND = 548;
 const state = { phase: 'select', selected: 'owl', opponent: 'coupe', assets: null, game: null, countdown: 0, resultDelay: 0, last: 0, time: 0, defenseTime: 0, shake: 0, flash: 0, particles: [], labels: [], audio: false, pausedFrom: 'playing', ready: false, toastTimer: 0, cameraX: 640, cameraWidth: 1280 };
 Object.assign(state, { mode: 'cpu', selectingPlayer: 0, playersReady: [false, false] });
@@ -278,6 +282,7 @@ function onlineSnapshot(now) {
 function localInput(pad, guest = false) {
   return {moveX:pad.moveX || movementAxis(), block:pad.block || controlHeld('block'),
     jumpPressed:pad.jumpPressed || jumpQueue > 0,
+    tagPressed:pad.tagPressed || pressed.tagPressed, tagPartnerToggle:pad.tagPartnerToggle || pressed.tagPartnerToggle,
     specialPressed:pad.specialPressed || pressed.specialPressed || (!guest && state.specialBuffer > 0),
     punchPressed:pad.punchPressed || pressed.punchPressed || controlHeld('punch'),
     kickPressed:pad.kickPressed || pressed.kickPressed || controlHeld('kick')};
@@ -329,7 +334,7 @@ const rushRenderer = createRushRenderer(ctx, frame, () => state.assets, GROUND);
 const executiveRenderer = createExecutiveRenderer(ctx, frame, () => state.assets, GROUND);
 const held = new Set();
 const pointers = new Map();
-const pressed = { jumpPressed: false, punchPressed: false, kickPressed: false, specialPressed: false };
+const pressed = { tagPressed:false,tagPartnerToggle:false,jumpPressed: false, punchPressed: false, kickPressed: false, specialPressed: false };
 let jumpQueue = 0;
 const frameCache = new Map();
 const analogStick = $('analogStick'), analogKnob = $('analogKnob');
@@ -370,6 +375,8 @@ function actionDown(action) {
   if (action === 'jump') jumpQueue = Math.min(2, jumpQueue + 1);
   if (action === 'punch') pressed.punchPressed = true;
   if (action === 'kick') pressed.kickPressed = true;
+  if(action==='tag'&&tagPresentation.ready(state.game.fighters[ownIndex()].type,state.game.fighters[ownIndex()].tagPartner))pressed.tagPressed=true;
+  if(action==='partner')pressed.tagPartnerToggle=true;
   if (action === 'special') {
     if (presenting) showToast('Your special is still playing.', 1.5);
     else if (state.game.fighters[ownIndex()].meter < 100) showToast('Land hits to fill your special meter.', 1.5);
@@ -830,6 +837,8 @@ function startFight() {
 function beginFight(p1 = state.selected, p2 = state.opponent) {
   if (!state.ready || (state.mode === 'local' && !controllers.bothConnected())) return;
   state.game = new CombatGame(p1, p2, { localMultiplayer: humanVersus() });
+  state.tagLoading=true;const loadingGame=state.game;
+  tagPresentation.warm(p1,p2).then(()=>{if(state.game===loadingGame)state.tagLoading=false;}).catch(e=>{if(state.game===loadingGame){$('phaseText').textContent='Tag artwork could not load. Return to selection and retry.';console.error(e);}});
   if (state.mode === 'online') resetNetworkFrames();
   state.playersReady = [false, false];
   const opponent = state.game.fighters[1].type;
@@ -951,7 +960,7 @@ for (const type of ['fullscreenchange', 'webkitfullscreenchange']) document.addE
   syncViewport();
 });
 
-const KEYMAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'jump', KeyW: 'jump', Space: 'jump', KeyJ: 'punch', KeyK: 'kick', KeyL: 'special', KeyB: 'block' };
+const KEYMAP = { ArrowLeft: 'left', KeyA: 'left', ArrowRight: 'right', KeyD: 'right', ArrowUp: 'jump', KeyW: 'jump', Space: 'jump', KeyJ: 'punch', KeyK: 'kick', KeyT:'tag',KeyV:'partner',KeyL:'special', KeyB: 'block' };
 window.addEventListener('keydown', event => {
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName)) return;
   const control = KEYMAP[event.code]; if (!control) return;
@@ -1131,23 +1140,27 @@ function updateHUD() {
     $(`p${i}Health`).style.width = `${hp / f.maxHp * 100}%`;
     $(`p${i}Health`).setAttribute('aria-valuenow', String(Math.ceil(hp)));
     $(`p${i}Health`).setAttribute('aria-valuemax', String(f.maxHp));
-    $(`p${i}Meter`).style.width = `${Math.min(100, f.meter)}%`;
+    $(`p${i}Meter`).style.width = `${Math.min(100,f.meter/2)}%`;
     $(`p${i}HpText`).textContent = String(Math.ceil(hp));
     const active = state.game.isPresenting(f);
-    $(`p${i}MeterText`).textContent = active ? 'ACTIVE' : f.meter >= 100 ? 'READY' : `${Math.floor(f.meter)}%`;
+    $(`p${i}MeterText`).textContent = active ? 'ACTIVE' : f.meter>=200?'TAG READY':f.meter>=100?'L1 READY':`${Math.floor(f.meter)}/200`;
     $(`p${i}Meter`).classList.toggle('ready', f.meter >= 100 && !active);
   }
   $('roundClock').textContent = Math.max(0, Math.ceil(state.game.timeRemaining)).toString().padStart(2, '0');
   const controlled = state.game.fighters[ownIndex()];
   const specialActive = state.game.isPresenting(controlled);
   const ending = !!state.game.roundEnding || state.game.over;
-  const grabbed = Boolean(controlled.grabbedBy || controlled.beltHeldBy);
+  const grabbed = Boolean(controlled.grabbedBy || controlled.beltHeldBy || controlled.tagHeldBy || controlled.tagActive);
   document.querySelectorAll('[data-control]').forEach(button => {
     button.disabled = ending || grabbed || state.phase !== 'playing'
       || (specialActive && ['punch', 'kick', 'special'].includes(button.dataset.control));
   });
   analogStick?.setAttribute('aria-disabled', String(ending || grabbed || state.phase !== 'playing'));
   $('specialButton').disabled = controlled.meter < 100 || specialActive || ending || grabbed || state.phase !== 'playing';
+  $('tagButton').disabled=controlled.meter<200||specialActive||ending||grabbed||state.phase!=='playing'||!tagPresentation.ready(controlled.type,controlled.tagPartner);
+  $('tagButton').classList.toggle('ready',!$('tagButton').disabled);
+  $('partnerButton').hidden=controlled.type!=='diddy';
+  $('partnerButton').textContent=controlled.tagPartner==='joosie'?'Partner: Jussie Smollet':'Partner: Dame Dash';
   $('specialButton').classList.toggle('ready', controlled.meter >= 100 && !specialActive);
   $('specialButton').setAttribute('aria-label', specialActive ? 'Special is active. Cannot be interrupted.' : controlled.meter >= 100 ? 'Use your special' : `Special charging: ${Math.floor(controlled.meter)} percent. Land hits to charge.`);
   if (state.game.roundEnding && state.phase === 'playing') $('phaseText').textContent = state.game.over ? 'Round complete' : 'Finishing special…';
@@ -1254,6 +1267,8 @@ function processEvents() {
   if (events.length && state.mode === 'online' && room.role === 'host') room.send({type:'events',match:net.match,events});
   if (!state.game) return;
   for (const event of events) {
+    if(event.type==='tagStart')sound.tone(220,660,.24,.045,'triangle');
+    if(event.type==='tagImpact'&&event.final){state.shake=Math.max(state.shake,15);sound.tone(90,30,.35,.065,'sawtooth');}
     if (event.type === 'hit') {
       const target = state.game.fighters.find(f => f.id === event.defender);
       if(event.blocked)defensePresentation.noteBlock(state.game,target,state.defenseTime);
@@ -1702,6 +1717,7 @@ function nickiDefeatVisualAge(f,game,now){
  return Math.max(0,now-clock.get(f.id));
 }
 function drawFighter(f) {
+  if(f.tagActive)return;
   if(f.type==='boat' && state.game.specials.some(s=>s.kind===BOAT.kind&&s.owner===f.id&&s.visible))return;
   // The captured fighter is drawn once, held at the actual mouth, below.
   if (f.inCar || f.grabbedBy) return;
@@ -2240,6 +2256,7 @@ function nickiAssistFrame(original,pose,step,i){
  return squadSprite(reduced,pose,natural===1?step:pose==='strike'?step:step+3);
 }
 function drawSpecial(s) {
+  if(s.kind===TAG_KIND){tagPresentation.draw(s,state.game);return;}
   if (!s.active) return;
   if(s.kind===NICKI.kind){drawNicki(ctx,s,state.game,GROUND,(i,x,y,face,impact,pose,step,alpha)=>{
     const original=frame('nickiDolls',i);if(!original)return;
@@ -2339,7 +2356,7 @@ function draw(dt) {
   ctx.fillStyle = '#101223'; ctx.fillRect(0, 0, canvas.width, canvas.height);
   if (state.game) {
     const [a, b] = state.game.fighters;
-    const wideSpecialActive = state.game.specials.some(s => s.kind === SNOW.kind || s.kind === BOAT.kind || s.kind === TRINI.kind || s.kind === TREE.kind || s.kind === CHARLES.kind || NEON_KINDS.includes(s.kind) || (s.kind === 'car' && s.active) || (s.kind === 'backup' && s.car?.visible) || (s.kind === 'horse' && s.active) || (s.kind === 'crew' && s.active) || (s.kind === 'maskedCrew' && s.active) || (s.kind === 'royce' && s.active) || (s.kind === 'prizeCrew' && s.active));
+    const wideSpecialActive = state.game.specials.some(s => s.kind === TAG_KIND || s.kind === SNOW.kind || s.kind === BOAT.kind || s.kind === TRINI.kind || s.kind === TREE.kind || s.kind === CHARLES.kind || NEON_KINDS.includes(s.kind) || (s.kind === 'car' && s.active) || (s.kind === 'backup' && s.car?.visible) || (s.kind === 'horse' && s.active) || (s.kind === 'crew' && s.active) || (s.kind === 'maskedCrew' && s.active) || (s.kind === 'royce' && s.active) || (s.kind === 'prizeCrew' && s.active));
     const framing = [a.x,b.x];
     for (const s of state.game.specials) {
       if (s.kind === 'faceShot') framing.push(s.focusX);
@@ -2439,7 +2456,7 @@ function loop(now) {
   if (onlineGuest() && state.phase === 'playing') {
     const input = localInput(controllers.consume(0, dt), true);
     const heldState = [Math.round(input.moveX*20), input.block, input.punchPressed, input.kickPressed].join(':');
-    const edge = input.jumpPressed || input.specialPressed || heldState !== net.lastHeld;
+    const edge = input.tagPressed || input.tagPartnerToggle || input.jumpPressed || input.specialPressed || heldState !== net.lastHeld;
     if (edge || now - net.lastInput >= 1000/30) {
       if (room.send({type:'input',match:net.match,input})) {
         net.lastInput = now; net.lastHeld = heldState;
@@ -2449,18 +2466,19 @@ function loop(now) {
     }
     sound.tick();
   }
-  if (!onlineGuest() && state.phase === 'countdown') { state.countdown -= dt; if (state.countdown <= 0) { setPhase('playing'); $('phaseText').textContent = 'Round 1 · land hits to charge'; } }
+  if (!onlineGuest() && state.phase === 'countdown' && !state.tagLoading) { state.countdown -= dt; if (state.countdown <= 0) { setPhase('playing'); $('phaseText').textContent = 'Round 1 · land hits to charge'; } }
   if (!onlineGuest() && state.phase === 'playing') {
     state.accumulator = (state.accumulator || 0) + dt;
     let steps = 0;
     while (state.accumulator >= 1 / 60 && steps < 10) {
+      if(tagPreview&&state.mode==='cpu'){state.game.timeRemaining=90;state.game.aiEnabled=false;if(!state.game.fighters[0].tagActive){for(const f of state.game.fighters)f.hp=320;state.game.fighters[0].meter=200;}}
       const meterBefore = state.game.fighters.map(f => f.meter);
       const pad1 = controllers.consume(0, 1 / 60), pad2 = controllers.consume(1, 1 / 60);
       const input = state.mode === 'local' ? pad1 : localInput(pad1);
       state.game.update(1 / 60, input, state.mode === 'online' ? net.remote.consume(1/60) : pad2);
       jumpQueue = Math.max(0, jumpQueue - 1);
       state.specialBuffer = Math.max(0, (state.specialBuffer || 0) - 1 / 60);
-      for (let i = 0; i < 2; i++) if (meterBefore[i] >= 100 && state.game.fighters[i].meter < 100) {
+      for (let i = 0; i < 2; i++) if (state.game.fighters[i].meter < meterBefore[i]) {
         controllers.clearSpecial(i);
         if (i === 1 && state.mode === 'online') net.remote.clearSpecial();
         if (i === 0) state.specialBuffer = 0;
@@ -2504,3 +2522,41 @@ loadAssets().catch(error => { console.error(error); $('startFight').textContent 
 
 // A small read-only snapshot helps verify the prototype without affecting combat.
 window.micClashSnapshot = () => ({ phase: state.phase, selected: state.selected, fighters: state.game?.fighters.map(f => ({ id: f.id, type: f.type, x: Math.round(f.x), y: Math.round(f.y), hp: f.hp, meter: f.meter, state: f.state })), over: state.game?.over, winner: state.game?.winner });
+
+// Opt-in development preview only. Normal character selection exposes no tag details.
+if(tagPreview){
+ const panel=document.createElement('details');panel.className='tag-preview-panel';panel.open=true;
+ panel.innerHTML='<summary>Tag Special Preview · development</summary><p>Unlimited charge · original combat simulation</p><label>Partnership <select id="previewPair"></select></label><label>Initiator <select id="previewInitiator"></select></label><p><button id="previewPlay">Play / reset</button><button id="previewTag">TAG</button><button id="previewMirror">Mirror</button><button id="previewPause">Pause</button><button id="previewRecord">Record this attack</button><button id="previewRecordAll">Render all 25 previews</button></p><p id="previewStatus" role="status">Choose a partnership, then Play.</p><progress id="previewProgress" max="25" value="0" hidden></progress><div id="previewDownloads"></div>';
+ document.body.append(panel);const select=$('previewPair'),initiator=$('previewInitiator');let mirror=false,recording=false;
+ for(const p of TAG_PAIRS){const o=document.createElement('option');o.value=p.id;o.textContent=p.number+'. '+p.names.join(' + ')+' — '+p.name;select.append(o);}
+ const updateChoices=()=>{const p=TAG_PAIRS.find(p=>p.id===select.value);initiator.replaceChildren(...p.fighters.map((t,i)=>{const o=document.createElement('option');o.value=t;o.textContent=p.names[i];return o;}));};select.onchange=updateChoices;updateChoices();
+ async function previewStart(){
+  if(!state.ready)throw Error('The original game artwork is still loading. Try again shortly.');
+  const pair=TAG_PAIRS.find(p=>p.id===select.value),type=initiator.value;setMode('cpu');beginFight(type,type==='owl'?'coupe':'owl');
+  await tagPresentation.warm(...pair.fighters);state.tagLoading=false;state.countdown=0;setPhase('playing');state.game.aiEnabled=false;const[a,b]=state.game.fighters;
+  a.x=mirror?940:340;b.x=mirror?340:940;a.facing=mirror?-1:1;b.facing=-a.facing;a.meter=200;state.game.selectTagPartner(a,pair.fighters.find(t=>t!==type));updateHUD();
+  $('phaseText').textContent='';$('previewStatus').textContent=pair.name+' · '+META[type].name+' initiates · '+tagDamage(type)+' damage';return pair;
+ }
+ const report=e=>$('previewStatus').textContent=e.message;
+ $('previewPlay').onclick=()=>previewStart().catch(report);
+ $('previewTag').onclick=()=>actionDown('tag');
+ $('previewMirror').onclick=()=>{mirror=!mirror;previewStart().catch(report);};
+ $('previewPause').onclick=()=>state.phase==='paused'?resumeFight():pause();
+ const waitFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+ async function recordOne(){
+  const pair=await previewStart();if(!canvas.captureStream||typeof MediaRecorder==='undefined')throw Error('This browser does not support video export. Use Play to review the animation.');
+  const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(x=>MediaRecorder.isTypeSupported(x));if(!mime)throw Error('WebM recording is unavailable in this browser.');
+  const stream=canvas.captureStream(30),recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:3000000}),chunks=[];
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};const done=new Promise((resolve,reject)=>{recorder.onstop=resolve;recorder.onerror=reject;});
+  recorder.start();state.game.useTag(state.game.fighters[0]);
+  while(state.game.specials.some(s=>s.kind===TAG_KIND))await waitFrame();
+  for(let i=0;i<12;i++)await waitFrame();recorder.stop();await done;stream.getTracks().forEach(t=>t.stop());
+  const blob=new Blob(chunks,{type:mime});if(blob.size<1000)throw Error('Video was empty; keep the preview visible while recording.');
+  const link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=pair.id+'-'+initiator.value+'.webm';link.textContent=pair.number+'. '+pair.name+' video';$('previewDownloads').append(link);
+  return {pairId:pair.id,initiator:initiator.value,bytes:blob.size,url:link.href};
+ }
+ async function record(all){if(recording)return;recording=true;$('previewProgress').hidden=false;$('previewProgress').value=0;window.tagPreviewRecordings=[];
+  try{for(const p of(all?TAG_PAIRS:[TAG_PAIRS.find(p=>p.id===select.value)])){select.value=p.id;updateChoices();$('previewStatus').textContent='Rendering '+p.name+'…';const result=await recordOne();window.tagPreviewRecordings.push(result);$('previewProgress').value=window.tagPreviewRecordings.length;}$('previewStatus').textContent=window.tagPreviewRecordings.length+' animations rendered. Download links are below.';}catch(e){report(e);}finally{recording=false;}
+ }
+ $('previewRecord').onclick=()=>record(false);$('previewRecordAll').onclick=()=>record(true);
+}

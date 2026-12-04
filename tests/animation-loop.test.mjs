@@ -10,7 +10,7 @@ for(const guest of [false,true])test(`Animation continues after a draw exception
  game.fighters[0].meter=100;game.useSpecial(game.fighters[0]);
  const queue=[],positions=game.fighters.map(f=>({x:f.x,y:f.y}));let draws=0;
  const state={mode:guest?'online':'local',phase:'playing',game,last:1000,time:0,shake:0,flash:0,toastTimer:0,specialBuffer:0};
- const sandbox={state,Math,jumpQueue:0,pressed:{},requestAnimationFrame:callback=>queue.push(callback),
+ const sandbox={tagPreview:false,state,Math,jumpQueue:0,pressed:{},requestAnimationFrame:callback=>queue.push(callback),
  controllers:{consume:()=>({moveX:0}),clearSpecial(){}},localInput:x=>x,onlineGuest:()=>guest,
  room:{tick(){},send:()=>true},net:{lastInput:0,lastHeld:'',lastHud:0,match:1,remote:{consume:()=>({}),clearSpecial(){}},smooth:{positions:fs=>fs.map(f=>({x:f.x+10,y:f.y+5}))}},
  sound:{tick(){}},draw(){if(draws++===0)throw new Error('simulated canvas error');}};

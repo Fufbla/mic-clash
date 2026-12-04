@@ -1,7 +1,7 @@
 // Private, casual 1v1 rooms. The host owns combat; guests send controls only.
 // PeerJS is loaded only on demand, so offline and local modes never need it.
-export const PROTOCOL = 2;
-const PREFIX = 'celebrity-gauntlet-v2-';
+export const PROTOCOL = 3;
+const PREFIX = 'celebrity-gauntlet-tags-v3-';
 const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const validCode = code => typeof code === 'string' && /^[A-HJ-NP-Z2-9]{8}$/.test(code);
 export function createCode() {
@@ -14,12 +14,13 @@ export function cleanInput(input = {}) {
     jumpPressed: input.jumpPressed === true,
     punchPressed: input.punchPressed === true,
     kickPressed: input.kickPressed === true,
+    tagPressed: input.tagPressed===true, tagPartnerToggle:input.tagPartnerToggle===true,tagPartner:['damedash','joosie'].includes(input.tagPartner)?input.tagPartner:null,
     specialPressed: input.specialPressed === true
   };
 }
 export class RemoteInput {
   constructor() { this.reset(); }
-  reset() { this.input = cleanInput(); this.jumps = 0; this.punch = false; this.kick = false; this.special = 0; this.age = Infinity; }
+  reset() { this.input = cleanInput(); this.jumps = 0; this.punch = false; this.kick = false; this.special = 0; this.tag=0;this.partnerToggle=false; this.age = Infinity; }
   receive(data) {
     if (!data || typeof data !== 'object') return;
     const input = cleanInput(data);
@@ -27,6 +28,8 @@ export class RemoteInput {
     if (input.jumpPressed) this.jumps = Math.min(2, this.jumps + 1);
     this.punch ||= input.punchPressed;
     this.kick ||= input.kickPressed;
+    if(input.tagPressed)this.tag=.65;
+    if(input.tagPartnerToggle)this.partnerToggle=true;
     if (input.specialPressed) this.special = .65;
     this.input = input;
   }
@@ -35,13 +38,13 @@ export class RemoteInput {
     if (this.age > .4) { this.reset(); return cleanInput(); }
     const input = {...this.input, jumpPressed: this.jumps > 0,
       punchPressed: this.punch || this.input.punchPressed,
-      kickPressed: this.kick || this.input.kickPressed, specialPressed: this.special > 0};
+      kickPressed: this.kick || this.input.kickPressed, tagPressed:this.tag>0,tagPartnerToggle:this.partnerToggle, specialPressed: this.special > 0};
     this.jumps = Math.max(0, this.jumps - 1);
     this.punch = this.kick = false;
-    this.special = Math.max(0, this.special - dt);
+    this.special = Math.max(0, this.special - dt);this.tag=Math.max(0,this.tag-dt);this.partnerToggle=false;
     return input;
   }
-  clearSpecial() { this.special = 0; }
+  clearSpecial() { this.special = 0; this.tag=0;this.partnerToggle=false; }
 }
 export function makeSnapshot(game) {
   // The belt special contains a host-only callback controller. Rendering needs
@@ -72,7 +75,7 @@ export class FighterSmoothing {
     this.receivedAt = now;
     this.visual = fighters.map((f, i) => {
       const previous = this.visual[i];
-      const locked = !!(f.grabbedBy || f.beltHeldBy || f.inCar || f.state === 'special');
+      const locked = f.tagActive || f.tagHeldBy || !!(f.grabbedBy || f.beltHeldBy || f.inCar || f.state === 'special');
       const snap = !previous || previous.id !== f.id || previous.locked !== locked ||
         Math.abs(previous.x - f.x) > 180 || Math.abs(previous.y - f.y) > 140 || locked;
       return {id:f.id, x:snap ? f.x : previous.x, y:snap ? f.y : previous.y, locked};
