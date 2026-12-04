@@ -1,5 +1,5 @@
 import {TAG_KIND,TAG_PAIRS,tagDamage} from './tag-specials.js';
-import {TagPresentation} from './tag-renderer.js';
+import {TagPresentation} from './tag-renderer.js?v=startup-fix-20261204';
 import {DefensePresentation} from './defense.js';
 const defensePresentation=new DefensePresentation();
 import {VictoryPresentation,victoryFrame,VICTORY_STAGE_SECONDS} from './victory.js';
@@ -38,7 +38,7 @@ import { DEMON_CREW, demonPose } from './demon.js';
 import { ELEVATOR_DROP, cranesPose } from './cranes.js';
 import { COW_MODE, moojaPose } from './mooja.js';
 import { GIANT_FISTS, babyBigFistsPose, babyBigFistsSpeech } from './baby-big-fists.js';
-import { CombatGame } from './combat.js?v=kkp-uppercuts-20261127';
+import { CombatGame } from './combat.js?v=startup-fix-20261204';
 import { smackPrincePose, SMACK_UPGRADE } from './smack-prince.js';
 import { cantRapPose, cantRapSpeech } from './cant-rap.js';
 
@@ -838,7 +838,8 @@ function beginFight(p1 = state.selected, p2 = state.opponent) {
   if (!state.ready || (state.mode === 'local' && !controllers.bothConnected())) return;
   state.game = new CombatGame(p1, p2, { localMultiplayer: humanVersus() });
   state.tagLoading=true;const loadingGame=state.game;
-  tagPresentation.warm(p1,p2).then(()=>{if(state.game===loadingGame)state.tagLoading=false;}).catch(e=>{if(state.game===loadingGame){$('phaseText').textContent='Tag artwork could not load. Return to selection and retry.';console.error(e);}});
+  loadingGame.tagArtworkReady=f=>tagPresentation.ready(f.type,f.tagPartner);
+  tagPresentation.warm(p1,p2).catch(e=>{if(state.game===loadingGame){showToast('Tag artwork unavailable. Regular specials are still available; restart the round to retry.',8);console.error(e);}}).finally(()=>{if(state.game===loadingGame)state.tagLoading=false;});
   if (state.mode === 'online') resetNetworkFrames();
   state.playersReady = [false, false];
   const opponent = state.game.fighters[1].type;
@@ -2466,7 +2467,7 @@ function loop(now) {
     }
     sound.tick();
   }
-  if (!onlineGuest() && state.phase === 'countdown' && !state.tagLoading) { state.countdown -= dt; if (state.countdown <= 0) { setPhase('playing'); $('phaseText').textContent = 'Round 1 · land hits to charge'; } }
+  if (!onlineGuest() && state.phase === 'countdown') { state.countdown -= dt; if (state.countdown <= 0) { setPhase('playing'); $('phaseText').textContent = 'Round 1 · land hits to charge'; } }
   if (!onlineGuest() && state.phase === 'playing') {
     state.accumulator = (state.accumulator || 0) + dt;
     let steps = 0;

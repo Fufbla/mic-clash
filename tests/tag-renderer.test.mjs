@@ -23,3 +23,10 @@ for(const pair of TAG_PAIRS)test(pair.id+' references existing art at every fram
  const renderer=new TagPresentation({ctx,frame});assert.ok(existsSync(new URL('../dist/'+tags[pair.id].src,import.meta.url)));assert.equal(tags[pair.id].frames.length,16);renderer.images.set(pair.id,{...tags[pair.id],image:{}});
  for(const type of pair.fighters){const g=new CombatGame(type,'owl',{localMultiplayer:true});g.fighters[0].meter=200;g.selectTagPartner(g.fighters[0],pair.fighters.find(t=>t!==type));g.useTag(g.fighters[0]);const s=g.specials[0];for(let i=0;i<264;i++){s.age=i/60;renderer.draw(s,g);assert.equal(depth,0);}}
 });
+test('stalled image decode times out and can be retried',async()=>{
+ const oldImage=globalThis.Image;globalThis.Image=class{decode(){return new Promise(()=>{});}};
+ try{const r=new TagPresentation({ctx:{},frame:()=>{},loadTimeout:5});r.manifest=tags;const id=TAG_PAIRS[0].id;
+ await assert.rejects(r.load(id),/timed out/);assert.equal(r.pending.size,0);assert.equal(r.images.size,0);
+ globalThis.Image=class{async decode(){}};await r.load(id);assert.ok(r.images.has(id));
+ }finally{globalThis.Image=oldImage;}
+});

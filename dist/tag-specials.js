@@ -7,7 +7,7 @@ export const tagPairFor=(type,partner)=>tagPairsFor(type).find(p=>!partner||part
 export const tagDamage=type=>FULL_SPECIAL_DAMAGE[type]*1.5;
 export const smooth=(a,b,t)=>{const p=Math.max(0,Math.min(1,t));return a+(b-a)*p*p*(3-2*p);};
 export function selectTagPartner(g,f,partner){if(!f||!g.fighters.includes(f)||f.tagActive||f.tagHeldBy||!tagPairFor(f.type,partner))return false;f.tagPartner=partner;return true;}
-export function canTag(g,f){return !!f&&g.fighters.includes(f)&&g.canAct(f)&&f.meter>=200&&f.specialCooldown<=0&&!g.fighters.some(x=>g.isPresenting(x)||x.tagActive||x.tagHeldBy||x.hp<=0)&&!!tagPairFor(f.type,f.tagPartner);}
+export function canTag(g,f){return !!f&&g.fighters.includes(f)&&(!g.tagArtworkReady||g.tagArtworkReady(f))&&g.canAct(f)&&f.meter>=200&&f.specialCooldown<=0&&!g.fighters.some(x=>g.isPresenting(x)||x.tagActive||x.tagHeldBy||x.hp<=0)&&!!tagPairFor(f.type,f.tagPartner);}
 export function startTag(g,f){
  if(!canTag(g,f))return false;
  const p=tagPairFor(f.type,f.tagPartner),b=g.fighters.find(x=>x!==f),face=b.x>=f.x?1:-1;

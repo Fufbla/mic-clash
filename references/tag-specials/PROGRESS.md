@@ -40,3 +40,7 @@ Previous partial capture observations (not a current reproducible benchmark): th
 5. Present previews and accurate testing limits to Chris; wait for explicit approval before any live change.
 
 One-off tools/integrate-tag-combat.py and integrate-tag-ui.py are recovery patch scripts, not idempotent build steps. Do not rerun against this integrated checkout.
+
+## Startup hotfix
+
+User reported a freeze after publication. Reproduced a persistent 'Get ready' with the clock at 90 on the live root page. The countdown was gated by tagLoading, with no deadline and no release on failure. The countdown now proceeds independently; the authoritative combat gate prevents TAG activation/spending until its artwork is ready (including CPU/controller paths). Tag fetch/decode now has a 15-second deadline and cleans up failed pending loads for retry. Versioned entry/import URLs invalidate stale modules. Added stalled-load countdown, decode timeout/retry, and no-art/no-meter-spend regressions. Full suite: 641 passing. Live verification follows deployment.

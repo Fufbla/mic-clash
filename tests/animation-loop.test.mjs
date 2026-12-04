@@ -23,3 +23,14 @@ for(const guest of [false,true])test(`Animation continues after a draw exception
  assert(draws>200);
  if(!guest){assert(game.elapsed>3.5);assert.equal(game.specials.length,0);assert.notEqual(game.fighters[0].state,'special');}
 });
+test('countdown starts combat even while tag artwork is still loading',()=>{
+ const game=new CombatGame('owl','coupe',{localMultiplayer:true});const queue=[];
+ const state={mode:'cpu',phase:'countdown',game,tagLoading:true,countdown:2.8,last:1000,time:0,shake:0,flash:0,toastTimer:0,specialBuffer:0};
+ const sandbox={tagPreview:false,state,Math,jumpQueue:0,pressed:{},requestAnimationFrame:cb=>queue.push(cb),
+ controllers:{consume:()=>({moveX:0}),clearSpecial(){}},localInput:x=>x,onlineGuest:()=>false,
+ net:{lastHud:0},sound:{tick(){}},draw(){},$:()=>({textContent:''}),setPhase:p=>{state.phase=p;}};
+ for(const name of ['pollControllers','processEvents','updateHUD','onlineSnapshot','showResults','drawResultVictory'])sandbox[name]=()=>{};
+ vm.createContext(sandbox);vm.runInContext(loopSource,sandbox);sandbox.loop(1017);
+ for(let i=0;i<240;i++)queue.shift()(1034+i*17);
+ assert.equal(state.phase,'playing');assert.ok(game.elapsed>1);assert.equal(queue.length,1);
+});

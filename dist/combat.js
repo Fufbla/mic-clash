@@ -1,4 +1,4 @@
-import {TAG_KIND,tagPairsFor,startTag,updateTag,endTag,selectTagPartner} from './tag-specials.js';
+import {TAG_KIND,tagPairsFor,startTag,updateTag,endTag,selectTagPartner} from './tag-specials.js?v=startup-fix-20261204';
 import {UPPERCUT, clearCombo, resolveCombo} from './uppercuts.js';
 import {NICKI,createNicki,updateNicki,endNicki} from './nicki-minaj.js?v=nicki-redrawn-2';
 import {GUCCI,createGucci,updateGucci,endGucci} from './gucci-squad-ground.js?v=1';

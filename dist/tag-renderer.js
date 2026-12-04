@@ -1,19 +1,22 @@
 import {TAG_PAIRS,tagLayout,smooth} from './tag-specials.js';
 const clamp=n=>Math.max(0,Math.min(1,n));
 export class TagPresentation {
- constructor({ctx,frame,drawActor,ground=548}){Object.assign(this,{ctx,frame,drawActor,ground});this.images=new Map();this.pending=new Map();}
+ constructor({ctx,frame,drawActor,ground=548,loadTimeout=15000}){Object.assign(this,{ctx,frame,drawActor,ground,loadTimeout});this.images=new Map();this.pending=new Map();}
  async load(id){
   if(this.images.has(id)){const cached=this.images.get(id);this.images.delete(id);this.images.set(id,cached);return;}
   if(this.pending.has(id))return this.pending.get(id);
-  const job=(async()=>{
-   this.manifest??=await fetch(new URL('./assets/tags/atlas.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Tag catalog unavailable');return r.json();});
+  const abort=new AbortController();let timer,image,expired=false;
+  const loading=(async()=>{
+   this.manifest??=await fetch(new URL('./assets/tags/atlas.json',import.meta.url),{signal:abort.signal}).then(r=>{if(!r.ok)throw Error('Tag catalog unavailable');return r.json();});
+   if(expired)throw Error('Tag artwork load timed out');
    const e=this.manifest[id];if(!e)throw Error('Unknown tag artwork: '+id);
-   const image=new Image();image.src=new URL(e.src,import.meta.url).href;await image.decode();this.images.set(id,{...e,image});
+   image=new Image();image.src=new URL(e.src,import.meta.url).href;await image.decode();if(expired)throw Error('Tag artwork load timed out');this.images.set(id,{...e,image});
    // A match can need three partnerships (including Diddy's two). Keep six
    // recently used sheets instead of retaining all 25 decoded RGBA images.
    while(this.images.size>6)this.images.delete(this.images.keys().next().value);
   })();
-  this.pending.set(id,job);try{await job;}finally{this.pending.delete(id);}
+  const job=Promise.race([loading,new Promise((_,reject)=>{timer=setTimeout(()=>{expired=true;abort.abort();if(image)image.src='';reject(Error('Tag artwork load timed out'));},this.loadTimeout);})]);
+  this.pending.set(id,job);try{await job;}finally{clearTimeout(timer);this.pending.delete(id);}
  }
  warm(...types){return Promise.all(TAG_PAIRS.filter(p=>p.fighters.some(t=>types.includes(t))).map(p=>this.load(p.id)));}
  ready(type,partner){return TAG_PAIRS.some(p=>p.fighters.includes(type)&&p.fighters.includes(partner)&&this.images.has(p.id));}
