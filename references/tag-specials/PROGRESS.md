@@ -2,7 +2,7 @@
 
 Updated December 3, 2026 (America/New_York). Branch: dev/level2-tag-specials.
 Base main: 645967ee218a576d0cff266cf53c3734e35a04ed.
-DO NOT merge or deploy without Chris's approval. This is an incomplete review build.
+Chris explicitly approved publication with 'Ok let’s publish' after disclosure of the remaining QA gaps. Publication is authorized; the quality and device-testing gaps below remain open.
 
 ## Saved implementation
 

@@ -6,9 +6,9 @@ export class TagPresentation {
   if(this.images.has(id)){const cached=this.images.get(id);this.images.delete(id);this.images.set(id,cached);return;}
   if(this.pending.has(id))return this.pending.get(id);
   const job=(async()=>{
-   this.manifest??=await fetch('./assets/tags/atlas.json').then(r=>{if(!r.ok)throw Error('Tag catalog unavailable');return r.json();});
+   this.manifest??=await fetch(new URL('./assets/tags/atlas.json',import.meta.url)).then(r=>{if(!r.ok)throw Error('Tag catalog unavailable');return r.json();});
    const e=this.manifest[id];if(!e)throw Error('Unknown tag artwork: '+id);
-   const image=new Image();image.src=e.src;await image.decode();this.images.set(id,{...e,image});
+   const image=new Image();image.src=new URL(e.src,import.meta.url).href;await image.decode();this.images.set(id,{...e,image});
    // A match can need three partnerships (including Diddy's two). Keep six
    // recently used sheets instead of retaining all 25 decoded RGBA images.
    while(this.images.size>6)this.images.delete(this.images.keys().next().value);
